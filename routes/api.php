@@ -103,6 +103,7 @@ Route::middleware('auth.common')->name('admin.')->group(function () {
         Route::get('unattended-payments', [\App\Http\Controllers\Api\DashboardController::class, 'unattendedPayments'])->name('unattended_payments');
         Route::get('overdue-treatments', [\App\Http\Controllers\Api\DashboardController::class, 'overdueTreatments'])->name('overdue_treatments');
         Route::get('doctor-upselling-data', [\App\Http\Controllers\Api\DashboardController::class, 'doctorUpsellingData'])->name('doctor_upselling_data');
+        Route::get('attention-needed', [\App\Http\Controllers\Api\DashboardController::class, 'getAttentionNeeded'])->name('attention_needed');
     });
 
     // Treatments API Routes (Optimized)

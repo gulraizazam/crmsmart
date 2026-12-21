@@ -6,6 +6,63 @@
 <div class="content d-flex flex-column flex-column-fluid sneat-dashboard" id="kt_content" data-chart-pref-scope="{{ auth()->id() }}">
     <div class="d-flex flex-column-fluid">
         <div class="container-fluid dash-container">
+            @if (\Illuminate\Support\Facades\Gate::allows('dashboard_attention_banner'))
+            <div id="attention-banner-wrap" style="display:none;">
+                <div id="attention-banner" role="button" tabindex="0"
+                    class="alert d-flex align-items-center justify-content-between p-3 mb-3"
+                    style="background:#fff4e5;border:1px solid #f5a623;border-radius:8px;cursor:pointer;">
+                    <div class="d-flex align-items-center">
+                        <i class="la la-exclamation-triangle" style="font-size:22px;color:#b35200;margin-right:10px;"></i>
+                        <div>
+                            <strong id="attention-banner-count" style="color:#b35200;">0</strong>
+                            <span style="color:#663c00;"> patient(s) need attention &mdash; follow-up due with no next session booked. Click to view.</span>
+                        </div>
+                    </div>
+                    <i class="la la-angle-right" style="color:#b35200;"></i>
+                </div>
+            </div>
+
+            <div class="modal fade" id="attention_modal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">Patients due for follow-up</h4>
+                            <button type="button" class="btn btn-icon btn-sm btn-active-icon-primary" data-dismiss="modal" aria-label="Close">
+                                <i class="la la-times" style="font-size:20px;"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="attention-modal-loader" class="text-center py-3" style="display:none;">
+                                <img src="{{ asset('assets/media/loader.gif') }}" alt="Loading" style="width:40px;">
+                            </div>
+                            <div class="table-responsive" id="attention-modal-table"
+                                data-patient-url="{{ route('admin.patients.card', ['id' => '__ID__']) }}">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Patient</th>
+                                            <th>Service</th>
+                                            <th>Last session</th>
+                                            <th>Follow-up due</th>
+                                            <th>Centre</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attention-modal-body"></tbody>
+                                </table>
+                                <div id="attention-modal-empty" class="text-center py-3 text-muted" style="display:none;">
+                                    No patients are due for follow-up.
+                                </div>
+                                <div id="attention-modal-more" class="text-muted small" style="display:none;"></div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             @include('admin.partials.dashboard-overview')
 
             <div id="kt_mixed_widget_1_chart" style="height: 0; overflow: hidden;" aria-hidden="true"></div>
@@ -259,5 +316,8 @@ window.dashboardConfig = {
 <script src="{{ asset('assets/js/overview-dashboard.js') }}?v={{ @filemtime(public_path('assets/js/overview-dashboard.js')) }}"></script>
 <script src="{{ asset('assets/js/dashboard.js') }}?v={{ @filemtime(public_path('assets/js/dashboard.js')) }}"></script>
 <script src="{{ asset('assets/js/dashboard-charts.js') }}?v={{ @filemtime(public_path('assets/js/dashboard-charts.js')) }}"></script>
+@if (\Illuminate\Support\Facades\Gate::allows('dashboard_attention_banner'))
+<script src="{{ asset('assets/js/dashboard-attention.js') }}?v={{ @filemtime(public_path('assets/js/dashboard-attention.js')) }}"></script>
+@endif
 @endpush
 @endsection

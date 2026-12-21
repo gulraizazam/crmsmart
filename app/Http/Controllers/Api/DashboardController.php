@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Gate;
 use App\Services\Dashboard\DashboardStatsService;
 use App\Services\Dashboard\DashboardRevenueService;
 use App\Services\Dashboard\DashboardChartService;
+use App\Services\Dashboard\AttentionService;
 use App\HelperModule\ApiHelper;
 
 class DashboardController extends Controller
@@ -21,15 +22,40 @@ class DashboardController extends Controller
     protected $statsService;
     protected $revenueService;
     protected $chartService;
+    protected $attentionService;
 
     public function __construct(
         DashboardStatsService $statsService,
         DashboardRevenueService $revenueService,
-        DashboardChartService $chartService
+        DashboardChartService $chartService,
+        AttentionService $attentionService
     ) {
         $this->statsService = $statsService;
         $this->revenueService = $revenueService;
         $this->chartService = $chartService;
+        $this->attentionService = $attentionService;
+    }
+
+    /**
+     * Patients due for a follow-up session (service's followup_after_days passed, nothing booked ahead).
+     */
+    public function getAttentionNeeded(Request $request)
+    {
+        if (!Gate::allows('dashboard_attention_banner')) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized',
+                'data' => ['count' => 0, 'items' => []],
+            ], 403);
+        }
+
+        $userCentres = DashboardHelper::getUserCentres();
+        $data = $this->attentionService->getPatientsNeedingAttention($userCentres);
+
+        return response()->json([
+            'success' => true,
+            'data' => $data,
+        ]);
     }
 
     /**

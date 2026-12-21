@@ -253,6 +253,7 @@ function setEditData(response) {
         $("#edit_duration").val(service.duration);
         $("#edit_color").val(normalizeServiceColor(service.color));
         $("#edit_price").val(service.price);
+        $("#edit_followup_after_days").val(service.followup_after_days || '');
 
         // Set Trix editor content
         $("#edit_description").val(service.description || '');
@@ -361,6 +362,7 @@ function setDuplicateData(response) {
         $("#edit_duration").val(service.duration);
         $("#edit_color").val(normalizeServiceColor(service.color));
         $("#edit_price").val(service.price);
+        $("#edit_followup_after_days").val(service.followup_after_days || '');
 
         // Set Trix editor content
         $("#edit_description").val(service.description || '');
