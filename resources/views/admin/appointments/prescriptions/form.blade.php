@@ -2,8 +2,8 @@
 @section('title', $prescription ? 'Edit prescription' : 'Write prescription')
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=11" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-prescription.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=12" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-prescription.css') }}?v=3" rel="stylesheet" type="text/css" />
     @endpush
     @php
         $items = old('items');

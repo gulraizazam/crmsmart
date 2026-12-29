@@ -52,8 +52,8 @@
 <div class="cinv-shell">
     <div class="cinv-head">
         <div class="cinv-brand">
-            <img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics">
-            <div class="cinv-brand-sub">{{ $appointment->location->name ?? 'Smart Aesthetics' }}</div>
+            <img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics">
+            <div class="cinv-brand-sub">{{ $appointment->location->name ?? 'Veloxa Aesthetics' }}</div>
         </div>
         <div class="cinv-doc-type">
             <div class="cinv-kicker">Clinical</div>

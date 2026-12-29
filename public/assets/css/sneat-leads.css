@@ -1,14 +1,14 @@
 /* Sneat leads list. Filter row comes from sneat-consultancies.css via .sneat-appt-page. */
 
 .sneat-leads-page {
-    --s-primary: #696cff;
-    --s-primary-hover: #5f61e6;
-    --s-heading: #566a7f;
+    --s-primary: #2f6f8a;
+    --s-primary-hover: #255a70;
+    --s-heading: #22343d;
     --s-body: #697a8d;
     --s-muted: #a1acb8;
     --s-border: #d9dee3;
     --s-paper: #fff;
-    --s-soft: #f5f5f9;
+    --s-soft: #f4f8fa;
     --s-font: "Public Sans", "Segoe UI", sans-serif;
 }
 
@@ -32,7 +32,7 @@
 
 .sneat-leads-page .suggestion-list-leads li:hover,
 .modal .suggestion-list li:hover {
-    background: rgba(105, 108, 255, 0.08);
+    background: rgba(47, 111, 138, 0.08);
     color: var(--s-primary);
 }
 
@@ -60,7 +60,7 @@
     padding: 0.25rem;
     border: 1px solid #d9dee3;
     border-radius: 0.5rem;
-    background: #f5f5f9;
+    background: #f4f8fa;
     list-style: none;
 }
 
@@ -93,12 +93,12 @@
 }
 
 #modal_view_lead .sneat-lead-tabs .nav-link:hover {
-    color: #696cff;
-    background: rgba(105, 108, 255, 0.08);
+    color: #2f6f8a;
+    background: rgba(47, 111, 138, 0.08);
 }
 
 #modal_view_lead .sneat-lead-tabs .nav-link.active {
-    color: #696cff;
+    color: #2f6f8a;
     background: #fff;
     box-shadow: 0 0.125rem 0.4rem rgba(67, 89, 113, 0.12);
 }
@@ -111,14 +111,14 @@
     height: 1.25rem;
     padding: 0 0.35rem;
     border-radius: 999px;
-    background: rgba(105, 108, 255, 0.12);
-    color: #696cff;
+    background: rgba(47, 111, 138, 0.12);
+    color: #2f6f8a;
     font-size: 0.6875rem;
     font-weight: 700;
 }
 
 #modal_view_lead .sneat-lead-tabs .nav-link.active .sneat-lead-tab-count {
-    background: #696cff;
+    background: #2f6f8a;
     color: #fff;
 }
 
@@ -199,7 +199,7 @@
 
 #modal_view_lead .sneat-lead-meta-item {
     padding: 0.85rem 1rem;
-    background: #f5f5f9;
+    background: #f4f8fa;
     border: 1px solid #d9dee3;
     border-radius: 0.5rem;
 }
@@ -217,14 +217,14 @@
 #modal_view_lead .sneat-lead-meta-item span {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #566a7f;
+    color: #22343d;
 }
 
 #modal_view_lead .sneat-lead-section-title {
     margin: 0 0 0.75rem;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .sneat-lead-detail-modal {
@@ -242,7 +242,7 @@
     padding: 1rem;
     text-align: center;
     color: #a1acb8;
-    background: #f5f5f9;
+    background: #f4f8fa;
     border: 1px dashed #d9dee3;
     border-radius: 0.5rem;
     font-size: 0.875rem;
@@ -251,12 +251,12 @@
 .sneat-lead-activity-card {
     background: #fff;
     border: 1px solid #d9dee3;
-    border-left: 3px solid #696cff;
+    border-left: 3px solid #2f6f8a;
     border-radius: 0.5rem;
     padding: 0.85rem 1rem;
 }
 
-.sneat-lead-activity-card--lead_created { border-left-color: #696cff; }
+.sneat-lead-activity-card--lead_created { border-left-color: #2f6f8a; }
 .sneat-lead-activity-card--lead_updated { border-left-color: #ff9f43; }
 .sneat-lead-activity-card--lead_status_changed,
 .sneat-lead-activity-card--lead_booked,
@@ -279,7 +279,7 @@
 
 .sneat-lead-activity-head strong {
     font-size: 0.9375rem;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .sneat-lead-activity-fields {
@@ -290,7 +290,7 @@
 }
 
 .sneat-lead-activity-field {
-    background: #f5f5f9;
+    background: #f4f8fa;
     border-radius: 0.375rem;
     padding: 0.55rem 0.7rem;
 }
@@ -308,7 +308,7 @@
     margin: 0;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: #566a7f;
+    color: #22343d;
     word-break: break-word;
 }
 
@@ -325,11 +325,11 @@
     min-height: 44px;
     cursor: pointer;
     font-size: 0.875rem;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .modal .custom_checkbox > input:checked ~ strong {
-    background-color: #696cff;
+    background-color: #2f6f8a;
 }
 
 .modal .msg_new_lead {
@@ -338,7 +338,7 @@
 }
 
 .modal .help-block a {
-    color: #696cff;
+    color: #2f6f8a;
     font-weight: 600;
 }
 
@@ -360,7 +360,7 @@
 }
 
 #modal_add_leads .croxcli:hover {
-    color: #696cff;
+    color: #2f6f8a;
 }
 
 #modal_view_lead .sneat-lead-section {
@@ -372,7 +372,7 @@
     padding: 1rem;
     text-align: center;
     color: #a1acb8;
-    background: #f5f5f9;
+    background: #f4f8fa;
     border: 1px dashed #d9dee3;
     border-radius: 0.5rem;
     font-size: 0.875rem;
@@ -421,7 +421,7 @@
 .sneat-lead-comment-author {
     font-size: 0.8125rem;
     font-weight: 600;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .sneat-lead-comment-date {
@@ -532,7 +532,7 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    background: #f5f5f9;
+    background: #f4f8fa;
     border: 1px solid var(--s-border);
     border-radius: 0.625rem;
 }
@@ -544,13 +544,13 @@
     gap: 0.75rem;
     padding: 0.85rem 1rem 0.7rem;
     border-bottom: 1px solid var(--s-border);
-    border-top: 3px solid #696cff;
+    border-top: 3px solid #2f6f8a;
 }
 
 .sneat-leads-kanban-col--success .sneat-leads-kanban-head { border-top-color: #28c76f; }
 .sneat-leads-kanban-col--info .sneat-leads-kanban-head { border-top-color: #00cfe8; }
 .sneat-leads-kanban-col--warning .sneat-leads-kanban-head { border-top-color: #ff9f43; }
-.sneat-leads-kanban-col--primary .sneat-leads-kanban-head { border-top-color: #696cff; }
+.sneat-leads-kanban-col--primary .sneat-leads-kanban-head { border-top-color: #2f6f8a; }
 
 .sneat-leads-kanban-head h4 {
     margin: 0;
@@ -610,14 +610,14 @@
 }
 
 .sneat-leads-kanban-col.is-drop-target {
-    border-color: #696cff;
-    background: rgba(105, 108, 255, 0.06);
-    box-shadow: inset 0 0 0 1px rgba(105, 108, 255, 0.25);
+    border-color: #2f6f8a;
+    background: rgba(47, 111, 138, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(47, 111, 138, 0.25);
 }
 
 .sneat-lead-card:hover {
-    border-color: #c5c6f1;
-    box-shadow: 0 0.25rem 0.75rem rgba(105, 108, 255, 0.08);
+    border-color: #c6dee8;
+    box-shadow: 0 0.25rem 0.75rem rgba(47, 111, 138, 0.08);
 }
 
 .sneat-lead-card-top {
@@ -679,7 +679,7 @@ body > .sneat-lead-action-menu-open {
 }
 
 .sneat-lead-chip--child {
-    background: rgba(105, 108, 255, 0.1);
+    background: rgba(47, 111, 138, 0.1);
     color: var(--s-primary);
 }
 
@@ -741,7 +741,7 @@ body > .sneat-lead-action-menu-open {
 
 .sneat-lead-followup-when {
     font-size: 0.875rem;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .sneat-lead-followup-status {
@@ -749,8 +749,8 @@ body > .sneat-lead-action-menu-open {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    color: #696cff;
-    background: rgba(105, 108, 255, 0.1);
+    color: #2f6f8a;
+    background: rgba(47, 111, 138, 0.1);
     border-radius: 999px;
     padding: 0.15rem 0.55rem;
     white-space: nowrap;
@@ -807,7 +807,7 @@ body > .sneat-lead-action-menu-open {
 
 .sneat-followup-reminder-lead {
     font-size: 0.95rem;
-    color: #566a7f;
+    color: #22343d;
 }
 
 .sneat-followup-reminder-meta {

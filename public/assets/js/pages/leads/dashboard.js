@@ -7,7 +7,7 @@
 
     var charts = window.leadsDashboardCharts || {};
     var money = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
-    var lineColors = ['#696cff', '#71dd37', '#03c3ec', '#ffab00'];
+    var lineColors = ['#2f6f8a', '#71dd37', '#03c3ec', '#ffab00'];
 
     function hasLabels(payload) {
         return payload && payload.labels && payload.labels.length > 0;
@@ -64,7 +64,7 @@
             legend: {
                 fontFamily: 'Public Sans, Segoe UI, sans-serif',
                 fontSize: '13px',
-                labels: { colors: '#566a7f' },
+                labels: { colors: '#22343d' },
                 markers: { width: 10, height: 10, radius: 10 }
             },
             tooltip: {

@@ -24,16 +24,12 @@
         align-items: flex-start;
         gap: 16px;
         padding-bottom: {{ $compact ? '12px' : '16px' }};
-        border-bottom: 1px solid #d1d5db;
+        border-bottom: 2px solid #a4c9d9;
     }
     .cinv-brand img {
-        height: {{ $compact ? '52px' : '62px' }};
-        width: auto;
-        max-width: 260px;
+        width: {{ $compact ? '190px' : '220px' }};
+        height: auto;
         display: block;
-        background: #161310;
-        padding: 6px 10px;
-        border-radius: 4px;
     }
     .cinv-brand-sub {
         margin-top: 6px;
@@ -207,13 +203,6 @@
         line-height: 1.5;
     }
     .cinv-footer strong { color: #111827; font-weight: 700; letter-spacing: 0.04em; }
-    .cinv-legal {
-        margin-top: 8px;
-        font-size: 10px;
-        color: #4b5563;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-    }
 
     @if(($download ?? null) != 'download')
         @media not print {

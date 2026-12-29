@@ -1083,8 +1083,8 @@ var TreatmentResourceCalendar = function() {
                     var topOffset = minutesOffset * pixelsPerMinute;
 
                     var appointmentHeight = duration * pixelsPerMinute;
-                    var bgColor = event.color || '#696cff';
-                    var borderColor = event.color ? TreatmentResourceCalendar.darkenColor(event.color, 20) : '#5f61e6';
+                    var bgColor = event.color || '#2f6f8a';
+                    var borderColor = event.color ? TreatmentResourceCalendar.darkenColor(event.color, 20) : '#255a70';
 
                     var startTimeFormatted = startTime.format('h:mm A');
                     var endTimeFormatted = endTime.format('h:mm A');
@@ -1317,7 +1317,7 @@ var TreatmentResourceCalendar = function() {
                 'left': '2px',
                 'right': '2px',
                 'height': blockHeight + 'px',
-                'background': '#f5f5f9',
+                'background': '#f4f8fa',
                 'border-left': '4px solid #a1acb8',
                 'border-radius': '6px',
                 'display': 'flex',

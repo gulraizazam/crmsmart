@@ -3,11 +3,11 @@
 .sneat-services-page,
 .sneat-bundles-page,
 .sneat-discounts-page {
-    --s-primary: #696cff;
-    --s-heading: #566a7f;
+    --s-primary: #2f6f8a;
+    --s-heading: #22343d;
     --s-muted: #a1acb8;
     --s-border: #d9dee3;
-    --s-soft: #f5f5f9;
+    --s-soft: #f4f8fa;
     --s-font: "Public Sans", "Segoe UI", sans-serif;
 }
 
@@ -50,7 +50,7 @@
 .modal trix-toolbar {
     border: 1px solid var(--s-border, #d9dee3) !important;
     border-radius: 0.375rem 0.375rem 0 0 !important;
-    background: #f5f5f9 !important;
+    background: #f4f8fa !important;
     margin-bottom: 0 !important;
 }
 
@@ -97,14 +97,14 @@
 
 .modal .configurable-discount-fields .card-header,
 .modal .edit-configurable-discount-fields .card-header {
-    background: #f5f5f9 !important;
+    background: #f4f8fa !important;
     border-bottom: 1px solid #d9dee3 !important;
     border-radius: 0.5rem 0.5rem 0 0 !important;
 }
 
 .modal .configurable-discount-fields .card-title,
 .modal .edit-configurable-discount-fields .card-title {
-    color: #566a7f !important;
+    color: #22343d !important;
     font-size: 0.9375rem !important;
     font-weight: 600 !important;
 }
@@ -117,7 +117,7 @@
 }
 
 .modal .form-check-input {
-    accent-color: #696cff;
+    accent-color: #2f6f8a;
 }
 
 #modal_service_instructions .modal-body {

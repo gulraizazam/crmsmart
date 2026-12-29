@@ -4,12 +4,9 @@ namespace App\Services\Dashboard;
 
 use App\Helpers\DashboardHelper;
 use App\Models\AppointmentStatuses;
-use App\Models\CashFlow\Expense;
 use App\Models\LeadSources;
-use App\Models\LeadStatuses;
 use App\Models\Locations;
 use App\Models\Services;
-use App\Services\CashFlow\PoolService;
 use App\Services\Dashboard\Support\AppointmentCountsQuery;
 use App\Services\Dashboard\Support\RevenueInvoiceQuery;
 use App\Services\Dashboard\Support\SalesLedgerQuery;
@@ -29,18 +26,10 @@ class OverviewDashboardService
      * @var string[]
      */
     const PALETTE = [
-        '#696cff', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d',
+        '#2f6f8a', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d',
         '#8592a3', '#233d4d', '#a8aaae', '#28c76f', '#00cfe8',
-        '#ea5455', '#7367f0', '#ff9f43', '#00bad1',
+        '#ea5455', '#a4c9d9', '#ff9f43', '#00bad1',
     ];
-
-    /** @var PoolService */
-    private $poolService;
-
-    public function __construct(PoolService $poolService)
-    {
-        $this->poolService = $poolService;
-    }
 
     /**
      * @return array<string, mixed>
@@ -78,9 +67,6 @@ class OverviewDashboardService
                 'appointments_by_type' => Gate::allows('dashboard_states')
                     ? $this->appointmentsByType($accountId, $locationIds, $start, $end)
                     : $this->emptyNamedChart(),
-                'appointments_by_centre' => Gate::allows('dashboard_states')
-                    ? $this->appointmentsByCentre($accountId, $locationIds, $start, $end, $consultancyType, $treatmentType)
-                    : $this->emptyStackedChart(),
                 'revenue_by_category' => Gate::allows('dashboard_revenue_by_service')
                     ? $this->revenueByServiceCategory($accountId, $locationIds, $start, $end)
                     : $this->emptyNamedChart(),
@@ -90,23 +76,8 @@ class OverviewDashboardService
                 'leads_by_source' => Gate::allows('dashboard_states')
                     ? $this->leadsBySource($accountId, $start, $end)
                     : $this->emptyNamedChart(),
-                'leads_by_status' => Gate::allows('dashboard_states')
-                    ? $this->leadsByStatus($accountId, $start, $end)
-                    : $this->emptyNamedChart(),
                 'patients_by_gender' => Gate::allows('dashboard_states')
                     ? $this->patientsByGender($accountId, $start, $end)
-                    : $this->emptyNamedChart(),
-                'patients_trend' => Gate::allows('dashboard_states')
-                    ? $this->patientsTrend($accountId, $start, $end)
-                    : $this->emptyLineChart(),
-                'doctors_by_appointments' => Gate::allows('dashboard_states')
-                    ? $this->doctorsByAppointments($accountId, $locationIds, $start, $end)
-                    : $this->emptyNamedChart(),
-                'expenses_by_category' => Gate::allows('cashflow_dashboard')
-                    ? $this->expensesByCategory($accountId, $start, $end)
-                    : $this->emptyNamedChart(),
-                'pool_balances' => Gate::allows('cashflow_dashboard')
-                    ? $this->poolBalances($accountId)
                     : $this->emptyNamedChart(),
             ],
         ];
@@ -152,22 +123,14 @@ class OverviewDashboardService
         $leads = $showStats ? $this->leadCount($accountId, $start, $end) : 0;
         $leadsPrev = $showStats ? $this->leadCount($accountId, $prevStart, $prevEnd) : 0;
 
-        $patients = $showStats ? $this->patientCount($accountId, $start, $end) : 0;
-        $patientsPrev = $showStats ? $this->patientCount($accountId, $prevStart, $prevEnd) : 0;
-
-        $showExpenses = Gate::allows('cashflow_dashboard');
-        $expenses = $showExpenses ? $this->expenseTotal($accountId, $start, $end) : 0.0;
-        $expensesPrev = $showExpenses ? $this->expenseTotal($accountId, $prevStart, $prevEnd) : 0.0;
-
         return [
             'collection' => $this->kpi($collection, $collectionPrev, 'Collection', 'Cash / Card / Bank received, less refunds', 'money', 'success', $showCollection),
-            'revenue' => $this->kpi($revenue, $revenuePrev, 'Revenue', 'Paid invoices (recognised)', 'money', 'primary', $showRevenue),
-            'consultancies' => $this->kpi($consultancy['done_count'], $consultancyPrev['done_count'], 'Consultancies done', $consultancy['done_count'].' of '.$consultancy['all_count'].' scheduled', 'count', 'info', $showStats),
+            'revenue' => $this->kpi($revenue, $revenuePrev, 'Revenue consumed', 'Paid invoices (recognised)', 'money', 'primary', $showRevenue),
+            // One card for consultancies: done is the headline, booked sits beside it.
+            'consultancies' => $this->kpi($consultancy['done_count'], $consultancyPrev['done_count'], 'Consultancies', ($consultancy['all_count'] ? round($consultancy['done_count'] / $consultancy['all_count'] * 100) : 0).'% of booked done', 'count', 'info', $showStats)
+                + ['secondary' => ['label' => 'Booked', 'value' => $consultancy['all_count']]],
             'treatments' => $this->kpi($treatment['done_count'], $treatmentPrev['done_count'], 'Treatments done', $treatment['done_count'].' of '.$treatment['all_count'].' scheduled', 'count', 'warning', $showStats),
             'leads' => $this->kpi($leads, $leadsPrev, 'New leads', 'Created in period', 'count', 'secondary', $showStats),
-            'patients' => $this->kpi($patients, $patientsPrev, 'New patients', 'Registered in period', 'count', 'dark', $showStats),
-            'expenses' => $this->kpi($expenses, $expensesPrev, 'Expenses', 'Non-voided, non-rejected', 'money', 'danger', $showExpenses),
-            'consultancies_all' => $this->kpi($consultancy['all_count'], $consultancyPrev['all_count'], 'Consultancies booked', 'All scheduled consultancies', 'count', 'info', $showStats),
         ];
     }
 
@@ -511,58 +474,6 @@ class OverviewDashboardService
      * @param  int[]  $locationIds
      * @param  string  $start
      * @param  string  $end
-     * @param  int  $consultancyType
-     * @param  int  $treatmentType
-     * @return array<string, mixed>
-     */
-    private function appointmentsByCentre($accountId, array $locationIds, $start, $end, $consultancyType, $treatmentType)
-    {
-        $query = DB::table('appointments')
-            ->where('account_id', $accountId)
-            ->whereBetween('scheduled_date', [$start, $end])
-            ->whereNull('deleted_at');
-        if ($locationIds !== []) {
-            $query->whereIn('location_id', $locationIds);
-        }
-
-        $rows = $query
-            ->selectRaw('location_id, appointment_type_id, COUNT(*) AS total')
-            ->groupBy('location_id', 'appointment_type_id')
-            ->get();
-
-        $names = $this->locationNames($locationIds);
-        $consult = [];
-        $treat = [];
-        foreach ($names as $id => $name) {
-            $consult[$id] = 0;
-            $treat[$id] = 0;
-        }
-        foreach ($rows as $row) {
-            $id = (int) $row->location_id;
-            if (! isset($names[$id])) {
-                continue;
-            }
-            if ((int) $row->appointment_type_id === $consultancyType) {
-                $consult[$id] = (int) $row->total;
-            } elseif ((int) $row->appointment_type_id === $treatmentType) {
-                $treat[$id] = (int) $row->total;
-            }
-        }
-
-        return [
-            'labels' => array_values($names),
-            'datasets' => [
-                ['label' => 'Consultancies', 'data' => array_values($consult)],
-                ['label' => 'Treatments', 'data' => array_values($treat)],
-            ],
-        ];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  int[]  $locationIds
-     * @param  string  $start
-     * @param  string  $end
      * @return array<string, mixed>
      */
     private function revenueByServiceCategory($accountId, array $locationIds, $start, $end)
@@ -716,35 +627,6 @@ class OverviewDashboardService
      * @param  string  $end
      * @return array<string, mixed>
      */
-    private function leadsByStatus($accountId, $start, $end)
-    {
-        $rows = $this->leadBase($accountId)
-            ->whereBetween('leads.created_at', [$start.' 00:00:00', $end.' 23:59:59'])
-            ->selectRaw('leads.lead_status_id, COUNT(*) AS total')
-            ->groupBy('leads.lead_status_id')
-            ->orderByDesc('total')
-            ->get();
-
-        $names = LeadStatuses::query()
-            ->whereIn('id', $rows->pluck('lead_status_id')->filter())
-            ->pluck('name', 'id');
-
-        $labels = [];
-        $values = [];
-        foreach ($rows as $row) {
-            $labels[] = (string) ($names[$row->lead_status_id] ?? 'Unknown');
-            $values[] = (int) $row->total;
-        }
-
-        return ['labels' => $labels, 'values' => $values, 'colors' => $this->colors(count($labels))];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  string  $start
-     * @param  string  $end
-     * @return array<string, mixed>
-     */
     private function patientsByGender($accountId, $start, $end)
     {
         $rows = DB::table('users')
@@ -778,131 +660,6 @@ class OverviewDashboardService
      * @param  int  $accountId
      * @param  string  $start
      * @param  string  $end
-     * @return array<string, mixed>
-     */
-    private function patientsTrend($accountId, $start, $end)
-    {
-        $days = $this->eachDay($start, $end);
-        $rows = DB::table('users')
-            ->where('account_id', $accountId)
-            ->where('user_type_id', (int) Config::get('constants.patient_id'))
-            ->whereBetween('created_at', [$start.' 00:00:00', $end.' 23:59:59'])
-            ->whereNull('deleted_at')
-            ->selectRaw('DATE(created_at) AS day, COUNT(*) AS total')
-            ->groupBy('day')
-            ->pluck('total', 'day');
-
-        $values = [];
-        foreach ($days as $day) {
-            $values[] = (int) ($rows[$day] ?? 0);
-        }
-
-        return [
-            'labels' => array_map(function ($day) {
-                return Carbon::parse($day)->format('d M');
-            }, $days),
-            'datasets' => [
-                ['label' => 'New patients', 'data' => $values],
-            ],
-        ];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  int[]  $locationIds
-     * @param  string  $start
-     * @param  string  $end
-     * @return array<string, mixed>
-     */
-    private function doctorsByAppointments($accountId, array $locationIds, $start, $end)
-    {
-        $query = DB::table('appointments')
-            ->where('account_id', $accountId)
-            ->whereBetween('scheduled_date', [$start, $end])
-            ->whereNotNull('doctor_id')
-            ->whereNull('deleted_at');
-        if ($locationIds !== []) {
-            $query->whereIn('location_id', $locationIds);
-        }
-
-        $rows = $query
-            ->selectRaw('doctor_id, COUNT(*) AS total')
-            ->groupBy('doctor_id')
-            ->orderByDesc('total')
-            ->limit(12)
-            ->get();
-
-        $names = DB::table('users')->whereIn('id', $rows->pluck('doctor_id'))->pluck('name', 'id');
-
-        $labels = [];
-        $values = [];
-        foreach ($rows as $row) {
-            $labels[] = (string) ($names[$row->doctor_id] ?? 'Unknown');
-            $values[] = (int) $row->total;
-        }
-
-        return ['labels' => $labels, 'values' => $values, 'colors' => $this->colors(count($labels))];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  string  $start
-     * @param  string  $end
-     * @return array<string, mixed>
-     */
-    private function expensesByCategory($accountId, $start, $end)
-    {
-        if (! Schema::hasTable('expenses') || ! Schema::hasTable('expense_categories')) {
-            return $this->emptyNamedChart();
-        }
-        $rows = Expense::forAccount($accountId)
-            ->whereNull('voided_at')
-            ->where('status', '!=', Expense::STATUS_REJECTED)
-            ->whereBetween('expense_date', [$start, $end])
-            ->selectRaw('category_id, SUM(amount) AS total')
-            ->groupBy('category_id')
-            ->orderByDesc('total')
-            ->get();
-
-        $names = DB::table('expense_categories')
-            ->whereIn('id', $rows->pluck('category_id')->filter())
-            ->pluck('name', 'id');
-
-        $labels = [];
-        $values = [];
-        foreach ($rows as $row) {
-            $labels[] = (string) ($names[$row->category_id] ?? 'Uncategorised');
-            $values[] = round((float) $row->total, 2);
-        }
-
-        return ['labels' => $labels, 'values' => $values, 'colors' => $this->colors(count($labels))];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @return array<string, mixed>
-     */
-    private function poolBalances($accountId)
-    {
-        if (! Schema::hasTable('cash_pools')) {
-            return $this->emptyNamedChart();
-        }
-        $pools = $this->poolService->getAllPools($accountId)->where('is_active', true);
-
-        $labels = [];
-        $values = [];
-        foreach ($pools as $pool) {
-            $labels[] = (string) $pool->name;
-            $values[] = round((float) $pool->cached_balance, 2);
-        }
-
-        return ['labels' => $labels, 'values' => $values, 'colors' => $this->colors(count($labels))];
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  string  $start
-     * @param  string  $end
      * @return int
      */
     private function leadCount($accountId, $start, $end)
@@ -910,40 +667,6 @@ class OverviewDashboardService
         return (int) $this->leadBase($accountId)
             ->whereBetween('leads.created_at', [$start.' 00:00:00', $end.' 23:59:59'])
             ->count();
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  string  $start
-     * @param  string  $end
-     * @return int
-     */
-    private function patientCount($accountId, $start, $end)
-    {
-        return (int) DB::table('users')
-            ->where('account_id', $accountId)
-            ->where('user_type_id', (int) Config::get('constants.patient_id'))
-            ->whereBetween('created_at', [$start.' 00:00:00', $end.' 23:59:59'])
-            ->whereNull('deleted_at')
-            ->count();
-    }
-
-    /**
-     * @param  int  $accountId
-     * @param  string  $start
-     * @param  string  $end
-     * @return float
-     */
-    private function expenseTotal($accountId, $start, $end)
-    {
-        if (! Schema::hasTable('expenses')) {
-            return 0.0;
-        }
-        return round((float) Expense::forAccount($accountId)
-            ->whereNull('voided_at')
-            ->where('status', '!=', Expense::STATUS_REJECTED)
-            ->whereBetween('expense_date', [$start, $end])
-            ->sum('amount'), 2);
     }
 
     /**
@@ -1071,21 +794,5 @@ class OverviewDashboardService
     private function emptyNamedChart()
     {
         return ['labels' => [], 'values' => [], 'colors' => []];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function emptyLineChart()
-    {
-        return ['labels' => [], 'datasets' => []];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function emptyStackedChart()
-    {
-        return ['labels' => [], 'datasets' => []];
     }
 }

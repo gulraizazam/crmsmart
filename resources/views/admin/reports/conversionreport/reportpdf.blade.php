@@ -57,8 +57,8 @@
         }
 
         .shdoc-header {
-            background: #364150;
-            color: #fff;
+            background: #14232b !important;
+            color: #fff !important;
         }
     </style>
 {{--    <link href="{{ url('metronic/assets/global/css/override.css') }}" rel="stylesheet" type="text/css"/>--}}
@@ -71,13 +71,13 @@
                 <table>
                     <tr>
                         <td>
-                            <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                            <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                         </td>
                     </tr>
                 </table>
             </td>
-            <td style="padding-left: 450px;">
-                <table style="float: right;">
+            <td style="padding-left: 120px; vertical-align: top;">
+                <table>
                     <tr>
                         <td style="width: 70px;">Name</td>
                         <td>Conversion Report</td>
@@ -142,7 +142,7 @@
                 <td colspan="12" align="center">No Record Found.</td>
             </tr>
         @endif
-        <tr class="shdoc-header" style="background-color: rgba(54, 65, 80, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
+        <tr class="shdoc-header" style="background-color: rgba(20, 35, 43, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
             <td style="color: #fff;">Total</td>
             <td></td>
             <td></td>
@@ -156,7 +156,7 @@
             <td></td>
             <td></td>
         </tr>
-        <tr class="shdoc-header" style="background-color: rgba(54, 65, 80, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
+        <tr class="shdoc-header" style="background-color: rgba(20, 35, 43, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
             <td style="color: #fff;">Total Count</td>
             <td></td>
             <td></td>
@@ -170,7 +170,7 @@
             <td></td>
             <td></td>
         </tr>
-        <tr class="shdoc-header" style="background-color: rgba(54, 65, 80, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
+        <tr class="shdoc-header" style="background-color: rgba(20, 35, 43, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
             <td style="color: #fff;">Converted Count</td>
             <td></td>
             <td></td>
@@ -184,7 +184,7 @@
             <td></td>
             <td></td>
         </tr>
-        <tr class="shdoc-header" style="background-color: rgba(54, 65, 80, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
+        <tr class="shdoc-header" style="background-color: rgba(20, 35, 43, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
             <td style="color: #fff;">Converted Ration</td>
             <td></td>
             <td></td>
@@ -198,7 +198,7 @@
             <td></td>
             <td></td>
         </tr>
-        <tr class="shdoc-header" style="background-color: rgba(54, 65, 80, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
+        <tr class="shdoc-header" style="background-color: rgba(20, 35, 43, 1); padding: 0.75rem; vertical-align: top; border-top: 1px solid #EBEDF3;">
             <td style="color: #fff;">Conversion Average</td>
             <td></td>
             <td></td>

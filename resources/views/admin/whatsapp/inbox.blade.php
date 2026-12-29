@@ -3,7 +3,7 @@
 @section('body_class', 'wa-inbox-open')
 
 @push('css')
-    <link href="{{ asset('assets/css/whatsapp-inbox.css') }}?v=3" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/whatsapp-inbox.css') }}?v=4" rel="stylesheet" type="text/css" />
 @endpush
 
 @section('content')

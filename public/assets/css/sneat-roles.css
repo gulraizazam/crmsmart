@@ -1,14 +1,14 @@
 /* Sneat roles list + create/edit/duplicate. */
 
 .sneat-roles-page {
-    --s-primary: #696cff;
-    --s-primary-hover: #5f61e6;
-    --s-heading: #566a7f;
+    --s-primary: #2f6f8a;
+    --s-primary-hover: #255a70;
+    --s-heading: #22343d;
     --s-body: #697a8d;
     --s-muted: #a1acb8;
     --s-border: #d9dee3;
     --s-paper: #fff;
-    --s-soft: #f5f5f9;
+    --s-soft: #f4f8fa;
     --s-font: "Public Sans", "Segoe UI", sans-serif;
 }
 

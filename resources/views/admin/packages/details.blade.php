@@ -2,12 +2,12 @@
 @section('title', 'Plan Details')
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=10" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=3" rel="stylesheet" type="text/css" />
         <style>
             .form-control:disabled,
             .form-control[readonly] {
-                background-color: #f5f5f9 !important;
+                background-color: #f4f8fa !important;
                 opacity: 1;
             }
         </style>
@@ -111,7 +111,7 @@
     </div>
 
     @push('js')
-        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=3"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=4"></script>
         <script src="{{ asset('assets/js/pages/crud/forms/validation/admin_settings/refunds.js') }}"></script>
 
         <script>

@@ -3,33 +3,33 @@
 <!--begin::Head-->
 <head>
     <meta charset="utf-8" />
-    <title>Smart Aesthetics | @yield('title')
+    <title>Veloxa Aesthetics | @yield('title')
     </title>
     <meta
-        content="Smart Aesthetics Management System"
+        content="Veloxa Aesthetics Management System"
         name="description" />
-    <meta content="Smart Aesthetics" name="author" />
+    <meta content="Veloxa Aesthetics" name="author" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <!--begin::Fonts-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" />
     <!--end::Fonts-->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2" />
-    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2" />
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2" />
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2" />
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=3" />
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=3" />
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=3" />
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=3" />
     <!--begin::Global Theme Styles(used by all pages)-->
     <link href="{{ asset('assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/plugins/custom/prismjs/prismjs.bundle.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/style.bundle.css') }}?v=2" rel="stylesheet" type="text/css" />
     <!--end::Global Theme Styles-->
-    <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/dark-overrides.css') }}?v=2" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/sneat/css/sneat-datatables.css') }}?v=2" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/sneat/css/sneat-layout.css') }}?v=8" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/sneat-appointment-modals.css') }}?v=7" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/sneat-toastr.css') }}?v=2" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/custom.css') }}?v=2" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/dark-overrides.css') }}?v=3" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/sneat/css/sneat-datatables.css') }}?v=3" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/sneat/css/sneat-layout.css') }}?v=9" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/sneat-appointment-modals.css') }}?v=8" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/sneat-toastr.css') }}?v=3" rel="stylesheet" type="text/css" />
     @stack('css')
 </head>
 <!--end::Head-->
@@ -69,9 +69,9 @@
                 "theme": {
                     "base": {
                         "white": "#ffffff",
-                        "primary": "#7A8B6A",
+                        "primary": "#2f6f8a",
                         "secondary": "#E5EAEE",
-                        "success": "#7A8B6A",
+                        "success": "#2f6f8a",
                         "info": "#8950FC",
                         "warning": "#FFA800",
                         "danger": "#F64E60",
@@ -80,9 +80,9 @@
                     },
                     "light": {
                         "white": "#ffffff",
-                        "primary": "#E8EDE5",
+                        "primary": "#e3f0f5",
                         "secondary": "#EBEDF3",
-                        "success": "#E8EDE5",
+                        "success": "#e3f0f5",
                         "info": "#EEE5FF",
                         "warning": "#FFF4DE",
                         "danger": "#FFE2E5",
@@ -130,7 +130,7 @@
     <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
     <!--end::ApexCharts Latest-->
     <script src="{{ asset('assets/js/pages/features/custom/spinners.js') }}"></script>
-    <script src="{{ asset('assets/js/pages/widgets.js') }}"></script>
+    <script src="{{ asset('assets/js/pages/widgets.js') }}?v=2"></script>
     <script>
         const debug = "{{ config('app.debug') }}";
     </script>

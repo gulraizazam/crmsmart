@@ -2,8 +2,8 @@
 @section('title', 'Cash Flow - Expenses')
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-cashflow.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=10" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-cashflow.css') }}?v=3" rel="stylesheet" type="text/css" />
     @endpush
 
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-cashflow-page" id="kt_content">
@@ -492,6 +492,6 @@
                 userId: {{ auth()->id() }}
             };
         </script>
-        <script src="{{ asset('assets/js/pages/cashflow/expenses.js') }}"></script>
+        <script src="{{ asset('assets/js/pages/cashflow/expenses.js') }}?v=2"></script>
     @endpush
 @endsection

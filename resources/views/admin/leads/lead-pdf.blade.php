@@ -1,6 +1,7 @@
+@include('admin.partials.pdf-letterhead', ['title' => 'Leads Report'])
 <div>
     <table>
-        <tr style="background-color: #3F4254; font-size: 14px;">
+        <tr style="background-color: #14232b; font-size: 14px;">
             <th style="padding: 10px 15px 10px 15px; color: #fff;">ID</th>
             <th style="padding: 10px 15px 10px 15px; color: #fff;">Full Name</th>
             <th style="padding: 10px 15px 10px 15px; color: #fff;">Phone</th>
@@ -22,7 +23,7 @@
                }
             @endphp
             @foreach($lead->lead_service as $service)
-                <tr style="font-size: 14px; background-color: #f6f6f6;">
+                <tr style="font-size: 14px; background-color: #f4f9fb;">
                     <td style="padding: 10px 5px 10px 5px;">C-{{$lead->id ?? $loop->iteration}}</td>
                     <td style="padding: 10px 5px 10px 5px; width: 15%;">{{$lead->name ?? 'N/A'}}</td>
                     <td style="padding: 10px 5px 10px 5px;">{{$phone ?? 'N/A'}}</td>

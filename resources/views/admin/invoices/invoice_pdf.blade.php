@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Smart Aesthetics — Treatment Invoice #{{$Invoiceinfo->id}}</title>
-    <meta content="Smart Aesthetics" name="description" />
+    <title>Veloxa Aesthetics — Treatment Invoice #{{$Invoiceinfo->id}}</title>
+    <meta content="Veloxa Aesthetics" name="description" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     @include('admin.invoices.partials.print-styles')
 </head>
@@ -15,8 +15,8 @@
 
     <div class="cinv-head">
         <div class="cinv-brand">
-            <img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics">
-            <div class="cinv-brand-sub">{{ $location_info->name ?? 'Smart Aesthetics' }}</div>
+            <img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics">
+            <div class="cinv-brand-sub">{{ $location_info->name ?? 'Veloxa Aesthetics' }}</div>
         </div>
         <div class="cinv-doc-type">
             <div class="cinv-kicker">Invoice</div>
@@ -120,7 +120,7 @@
 
     <div class="cinv-note">
         <strong>Note.</strong> All treatment prices are inclusive of applicable taxes.
-        Thank you for choosing Smart Aesthetics for your treatment.
+        Thank you for choosing Veloxa Aesthetics for your treatment.
     </div>
 
     <div class="cinv-signatures">
@@ -135,12 +135,9 @@
     </div>
 
     <div class="cinv-footer">
-        <strong>Smart Aesthetics</strong>
-        &nbsp;&middot;&nbsp;
-        https://smartaesthetics.pk
+        <strong>Veloxa Aesthetics</strong> @if(config('brand.website')) &nbsp;&middot;&nbsp; {{ config('brand.website') }}@endif
         &nbsp;&middot;&nbsp;
         {{ $account->email ?? '' }}
-        <div class="cinv-legal">This invoice can not be used for any legal purpose and paid amount is not refundable</div>
     </div>
 </div>
 

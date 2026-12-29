@@ -5,10 +5,10 @@
 
 /* --- CSS Variables --- */
 :root {
-    --dash-primary: #007bff;
-    --dash-primary-dark: #0069d9;
-    --dash-primary-darker: #0062cc;
-    --dash-primary-darkest: #004a99;
+    --dash-primary: #2f6f8a;
+    --dash-primary-dark: #255a70;
+    --dash-primary-darker: #255a70;
+    --dash-primary-darkest: #1f3d4a;
 
     --dash-accent-blue:       #17a2b8;
     --dash-accent-green:      #28a745;
@@ -107,7 +107,7 @@
 .stats-filter-select:hover,
 .stats-filter-select:focus {
     border-color: var(--dash-primary);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(47, 111, 138, 0.25);
 }
 
 .stats-filter-select option {
@@ -145,7 +145,7 @@
 }
 
 /* Solid colored small-box backgrounds (AdminLTE .small-box) */
-.stats-card--sales   { background: #007bff; }
+.stats-card--sales   { background: #2f6f8a; }
 .stats-card--revenue { background: #28a745; }
 .stats-card--consult { background: #17a2b8; }
 .stats-card--treat   { background: #ffc107; color: #212529; }
@@ -423,7 +423,7 @@ select.form-control {
 
 select.form-control:focus {
     border-color: var(--dash-primary);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(47, 111, 138, 0.25);
 }
 
 /* --- Section Headers --- */

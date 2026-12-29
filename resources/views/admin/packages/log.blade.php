@@ -2,8 +2,8 @@
 
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=10" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=3" rel="stylesheet" type="text/css" />
     @endpush
 
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-plans-page" id="kt_content">

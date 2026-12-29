@@ -88,7 +88,7 @@
                             <div class="row">
 
                                 <div class="col-md-6">
-                                    <img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height:60px;width:auto;max-width:240px;display:block;"/>
+                                    <img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px;height: auto;display:block;"/>
                                     <div class="mt-15">
                                         <h1>Patient Detail</h1>
                                         <p> <strong>Patient Name: </strong> {{$custom_form->patient?$custom_form->patient->name : "Null"}}</p>

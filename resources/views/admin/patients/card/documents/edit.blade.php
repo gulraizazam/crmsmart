@@ -63,7 +63,7 @@
                                 <div class="dropzone-area edit-dropzone" onclick="document.getElementById('edit_document_file').click();">
                                     <input type="file" name="file" class="d-none" id="edit_document_file" accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx">
                                     <div class="edit-dropzone-content">
-                                        <i class="la la-cloud-upload-alt" style="font-size: 48px; color: #7A8B6A;"></i>
+                                        <i class="la la-cloud-upload-alt" style="font-size: 48px; color: #2f6f8a;"></i>
                                         <p class="mb-1 mt-2">Drag & drop file here or <span class="text-primary" style="cursor: pointer;">browse</span></p>
                                         <p class="text-muted small mb-0">Supported: JPG, PNG, PDF, DOCX, XLSX (Max 10MB)</p>
                                     </div>

@@ -1,21 +1,21 @@
 /* Sneat consultancies — list + calendar. Scoped so other appointment screens stay untouched. */
 
 .sneat-appt-page {
-    --s-primary: #696cff;
-    --s-primary-hover: #5f61e6;
-    --s-primary-soft: rgba(105, 108, 255, 0.16);
+    --s-primary: #2f6f8a;
+    --s-primary-hover: #255a70;
+    --s-primary-soft: rgba(47, 111, 138, 0.16);
     --s-success: #71dd37;
     --s-success-soft: #e8fadf;
     --s-info: #03c3ec;
     --s-warning: #ffab00;
     --s-danger: #ff3e1d;
-    --s-heading: #566a7f;
+    --s-heading: #22343d;
     --s-body: #697a8d;
     --s-muted: #a1acb8;
     --s-border: #d9dee3;
     --s-paper: #fff;
-    --s-soft: #f5f5f9;
-    --s-slot: #f0f0ff;
+    --s-soft: #f4f8fa;
+    --s-slot: #f0f7fa;
     --s-control-h: 38px;
     --s-radius: 0.5rem;
     --s-shadow: 0 0.125rem 0.5rem 0.0625rem rgba(161, 172, 184, 0.12);
@@ -101,7 +101,7 @@
 }
 
 .sneat-appt-page .sneat-page-tabs .change-tab:hover {
-    background: rgba(105, 108, 255, 0.08) !important;
+    background: rgba(47, 111, 138, 0.08) !important;
     color: var(--s-primary) !important;
 }
 
@@ -225,7 +225,7 @@
 }
 
 .sneat-appt-page .btn-info:hover {
-    background: rgba(105, 108, 255, 0.08) !important;
+    background: rgba(47, 111, 138, 0.08) !important;
     border-color: var(--s-primary) !important;
     color: var(--s-primary) !important;
 }
@@ -427,7 +427,7 @@ body.sneat-shell .select2-results__options {
 }
 
 body.sneat-shell .select2-results__option {
-    color: #566a7f !important;
+    color: #22343d !important;
     padding: 0.45rem 0.75rem !important;
 }
 
@@ -610,13 +610,13 @@ body.sneat-shell .select2-results__option {
     font-weight: 700;
     letter-spacing: 0.02em;
     line-height: 1;
-    background: rgba(105, 108, 255, 0.16);
-    color: #696cff;
+    background: rgba(47, 111, 138, 0.16);
+    color: #2f6f8a;
 }
 
 .sneat-appt-page .sneat-patient-avatar--primary {
-    background: rgba(105, 108, 255, 0.16);
-    color: #696cff;
+    background: rgba(47, 111, 138, 0.16);
+    color: #2f6f8a;
 }
 
 .sneat-appt-page .sneat-patient-avatar--info {
@@ -680,6 +680,85 @@ body.sneat-shell .select2-results__option {
 .sneat-appt-page .sneat-patient-sep::before {
     content: "·";
     color: var(--s-border);
+}
+
+/* Arrow beside the patient name, and the panel it opens under the row. */
+.sneat-appt-page .sneat-patient-title {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.sneat-appt-page .sneat-row-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--s-primary);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.sneat-appt-page .sneat-row-toggle:hover,
+.sneat-appt-page .sneat-row-toggle[aria-expanded="true"] {
+    background: var(--s-primary-soft);
+}
+
+.sneat-appt-page .sneat-row-toggle:focus-visible {
+    outline: 2px solid var(--s-primary);
+    outline-offset: 1px;
+}
+
+.sneat-appt-page .sneat-row-toggle svg {
+    transition: transform 0.2s ease;
+}
+
+.sneat-appt-page .sneat-row-toggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+}
+
+.sneat-appt-page table.dataTable tbody tr.is-expanded > td {
+    border-bottom-color: transparent;
+}
+
+.sneat-appt-page table.dataTable tbody td.sneat-row-audit-cell {
+    padding: 0 1.25rem 1rem;
+}
+
+.sneat-appt-page .sneat-row-audit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 3rem;
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    background: var(--s-soft);
+    border-radius: var(--s-radius);
+}
+
+.sneat-appt-page .sneat-row-audit dt {
+    margin: 0 0 0.15rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--s-body);
+}
+
+.sneat-appt-page .sneat-row-audit dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--s-heading);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sneat-appt-page .sneat-row-toggle svg {
+        transition: none;
+    }
 }
 
 /* ---- Calendar ---- */
@@ -868,7 +947,7 @@ body.sneat-shell .select2-results__option {
 }
 
 .sneat-appt-page .resource-doctor-slot:hover {
-    background: #f7f7ff;
+    background: #f4f9fb;
 }
 
 .sneat-appt-page .resource-doctor-slot.has-rota {

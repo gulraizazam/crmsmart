@@ -2,8 +2,8 @@
 @section('title', 'Cash Flow - Transfers')
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-cashflow.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=10" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-cashflow.css') }}?v=3" rel="stylesheet" type="text/css" />
     @endpush
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-cashflow-page" id="kt_content">
         <div class="d-flex flex-column-fluid">
@@ -273,6 +273,6 @@
                 canAudit: {{ Gate::allows('cashflow_audit_view') ? 'true' : 'false' }}
             };
         </script>
-        <script src="{{ asset('assets/js/pages/cashflow/transfers.js') }}"></script>
+        <script src="{{ asset('assets/js/pages/cashflow/transfers.js') }}?v=2"></script>
     @endpush
 @endsection

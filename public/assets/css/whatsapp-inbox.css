@@ -473,7 +473,7 @@ body.wa-inbox-open .content#kt_content {
 }
 
 .wa-attach-ico.is-doc {
-    background: #5157ae;
+    background: #255a70;
 }
 
 .wa-emoji-panel {
@@ -540,7 +540,7 @@ body.wa-inbox-open .content#kt_content {
 
 .wa-file-preview__card i {
     font-size: 28px;
-    color: #5157ae;
+    color: #255a70;
 }
 
 .wa-file-preview__card strong {
@@ -598,7 +598,7 @@ body.wa-inbox-open .content#kt_content {
 
 .wa-doc i {
     font-size: 26px;
-    color: #5157ae;
+    color: #255a70;
 }
 
 .wa-bubble-row.is-out .wa-doc {

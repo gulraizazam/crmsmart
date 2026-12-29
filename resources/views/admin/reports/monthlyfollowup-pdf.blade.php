@@ -1,6 +1,7 @@
+@include('admin.partials.pdf-letterhead', ['title' => 'Monthly Follow Up Report'])
 <div>
     <table>
-        <tr style="background-color: #3F4254; font-size: 14px;">
+        <tr style="background-color: #14232b; font-size: 14px;">
             <th style="padding: 10px 15px 10px 15px; color: #fff;">ID</th>
             <th style="padding: 10px 15px 10px 15px; color: #fff;">Full Name</th>
             <th style="padding: 10px 15px 10px 15px; color: #fff;">Phone</th>
@@ -13,7 +14,7 @@
             @php
                 $location_name = \App\Models\Locations::whereId($patient->location_id)->first();
             @endphp
-            <tr style="font-size: 14px; background-color: #f6f6f6;">
+            <tr style="font-size: 14px; background-color: #f4f9fb;">
                 <td style="padding: 10px 5px 10px 5px;">C-{{$patient->patient_id}}</td>
                 <td style="padding: 10px 5px 10px 5px; width: 15%;">{{$patient->name}}</td>
                 <td style="padding: 10px 5px 10px 5px;">{{$patient->phone}}</td>

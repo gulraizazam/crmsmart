@@ -2,8 +2,8 @@
 @section('title', 'Prescription #'.$prescription->id)
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=11" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-prescription.css') }}?v=2" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=12" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-prescription.css') }}?v=3" rel="stylesheet" type="text/css" />
     @endpush
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-rx-page" id="kt_content">
         <div class="d-flex flex-column-fluid">

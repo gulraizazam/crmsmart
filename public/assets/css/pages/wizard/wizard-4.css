@@ -69,8 +69,8 @@
   -webkit-box-pack: center;
   -ms-flex-pack: center;
   justify-content: center;
-  background-color: rgba(54, 153, 255, 0.08);
-  color: #3699FF;
+  background-color: rgba(47, 111, 138, 0.08);
+  color: #2f6f8a;
   margin-right: 1rem;
   border-radius: 0.5rem;
 }
@@ -92,10 +92,10 @@
 }
 .wizard.wizard-4 .wizard-nav .wizard-steps .wizard-step[data-wizard-state=current] .wizard-wrapper .wizard-number {
   color: #ffffff;
-  background-color: #3699FF;
+  background-color: #2f6f8a;
 }
 .wizard.wizard-4 .wizard-nav .wizard-steps .wizard-step[data-wizard-state=current] .wizard-wrapper .wizard-label .wizard-title {
-  color: #3699FF;
+  color: #2f6f8a;
 }
 .wizard.wizard-4 .wizard-nav .wizard-steps[data-total-steps="2"] .wizard-step {
   -webkit-box-flex: 0;

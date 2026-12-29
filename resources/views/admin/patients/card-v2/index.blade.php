@@ -18,12 +18,12 @@
     }
     .patient-card-nav .nav-link:hover {
         background: #F3F6F9;
-        border-left-color: #7A8B6A;
+        border-left-color: #2f6f8a;
     }
     .patient-card-nav .nav-link.active {
-        background: #E1F0FF;
-        border-left-color: #7A8B6A;
-        color: #7A8B6A;
+        background: #e3f0f5;
+        border-left-color: #2f6f8a;
+        color: #2f6f8a;
         font-weight: 600;
     }
     .patient-card-nav .nav-link i {
@@ -31,7 +31,7 @@
         font-size: 16px;
     }
     .patient-header {
-        background: linear-gradient(135deg, #7A8B6A 0%, #1B5E9E 100%);
+        background: linear-gradient(135deg, #2f6f8a 0%, #1B5E9E 100%);
         color: #fff;
         padding: 30px;
         border-radius: 8px;
@@ -75,7 +75,7 @@
                                         $membershipName = $membership->membershipType->name ?? 'Active';
                                         $isGold =  $membership->membershipType->name === 'Gold Membership';
                                     @endphp
-                                    <span class="badge" style="background-color: {{ $isGold ? '#B8860B' : '#7A8B6A' }}; color: #fff;">{{ $membershipName }}</span>
+                                    <span class="badge" style="background-color: {{ $isGold ? '#B8860B' : '#2f6f8a' }}; color: #fff;">{{ $membershipName }}</span>
                                 @elseif($membership && $membership->active==0)
                                     @php
                                         $membershipName = $membership->membershipType->name ?? 'Membership';
@@ -156,13 +156,12 @@
             function resetAllFilters() { /* Not needed */ }
         </script>
         {{-- Use the SAME JS files as main consultations module --}}
-        <script src="{{ asset('assets/js/pages/appointment/consultation-columns.js') }}?v=6"></script>
+        <script src="{{ asset('assets/js/pages/appointment/consultation-columns.js') }}?v=7"></script>
         <script src="{{ asset('assets/js/pages/appointment/consultation-common.js') }}?v=5"></script>
         <script src="{{ asset('assets/js/pages/appointment/datatable.js') }}?v=2"></script>
         <script src="{{ asset('assets/js/pages/appointment/invoice.js') }}"></script>
         <script src="{{ asset('assets/js/pages/appointment/common.js') }}"></script>
         {{-- Form validation for edit modal --}}
-        <script src="{{ asset('assets/js/pages/crud/forms/validation/appointment/validation.js') }}?v=3"></script>
         <script src="{{ asset('assets/js/pages/crud/forms/validation/appointment/validation.js') }}?v=3"></script>
     @endif
     
@@ -181,13 +180,11 @@
             function resetAllFilters() { /* Not needed */ }
         </script>
         {{-- Use the SAME JS files as main treatments module --}}
-        <script src="{{ asset('assets/js/pages/appointment/treatment-columns.js') }}?v=3"></script>
-        <script src="{{ asset('assets/js/pages/appointment/treatmentDatatable.js') }}?v=7"></script>
+        <script src="{{ asset('assets/js/pages/appointment/treatment-columns.js') }}?v=4"></script>
         <script src="{{ asset('assets/js/pages/appointment/treatmentDatatable.js') }}?v=7"></script>
         <script src="{{ asset('assets/js/pages/appointment/invoice.js') }}"></script>
         <script src="{{ asset('assets/js/pages/appointment/common.js') }}"></script>
         {{-- Form validation for edit modal --}}
-        <script src="{{ asset('assets/js/pages/crud/forms/validation/appointment/validation.js') }}?v=3"></script>
         <script src="{{ asset('assets/js/pages/crud/forms/validation/appointment/validation.js') }}?v=3"></script>
     @endif
     
@@ -218,10 +215,10 @@
         {{-- Use the SAME JS files as main plans module --}}
         <script src="{{ asset('assets/js/pages/appointments/referred-by-patient-search.js') }}"></script>
         <script src="{{ asset('assets/js/pages/patients/plan-form.js') }}?v=3"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=3"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=4"></script>
         <script src="{{ asset('assets/js/pages/admin_settings/create-bundle.js') }}"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/edit-bundle.js') }}"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/create-membership.js') }}"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/edit-bundle.js') }}?v=2"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/create-membership.js') }}?v=2"></script>
         <script src="{{ asset('assets/js/pages/crud/forms/validation/admin_settings/refunds.js') }}"></script>
     @endif
     
@@ -299,7 +296,7 @@
             function resetAllFilters() { /* Not needed */ }
         </script>
         {{-- Use patient card document JS --}}
-        <script src="{{ asset('assets/js/pages/patients/document-form.js') }}"></script>
+        <script src="{{ asset('assets/js/pages/patients/document-form.js') }}?v=2"></script>
         {{-- Datatable initialization --}}
         <script src="{{ asset('assets/js/pages/crud/ktdatatable/advanced/row-details.js') }}"></script>
         <script>

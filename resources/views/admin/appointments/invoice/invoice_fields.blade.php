@@ -156,7 +156,4 @@
             </a>
         </div>
     </div>
-    <p style="text-align: center; font-size: 12px; color: #4b5563; font-weight: 600; margin-top: 12px;">
-        This invoice can not be used for any legal purpose and paid amount is not refundable
-    </p>
 </div>

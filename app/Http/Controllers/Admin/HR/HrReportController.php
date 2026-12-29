@@ -7,8 +7,10 @@ namespace App\Http\Controllers\Admin\HR;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\HR\HrReportService;
+use Barryvdh\DomPDF\Facade as PDF;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -53,7 +55,7 @@ class HrReportController extends Controller
         ]);
     }
 
-    public function exportBirthdays(Request $request): StreamedResponse
+    public function exportBirthdays(Request $request): Response|StreamedResponse
     {
         [$scope, $month, $departmentId] = $this->resolveExportFilters($request);
         $accountId = (int) Auth::user()->account_id;
@@ -66,14 +68,17 @@ class HrReportController extends Controller
             ? 'employee_birthdays_all.csv'
             : sprintf('employee_birthdays_%s.csv', CarbonImmutable::create(null, $month, 1)->format('Y_m_M'));
 
-        return $this->streamCsv(
-            $filename,
-            ['#', 'Name', 'Department', 'Designation', 'Date of Birth', 'Turning (this year)'],
-            $this->buildBirthdayRows($employees),
-        );
+        $header = ['#', 'Name', 'Department', 'Designation', 'Date of Birth', 'Turning (this year)'];
+        $rows = $this->buildBirthdayRows($employees);
+
+        if ($request->input('format') === 'pdf') {
+            return $this->downloadPdf(str_replace('.csv', '.pdf', $filename), 'Employee Birthdays', $scope, $month, $header, $rows);
+        }
+
+        return $this->streamCsv($filename, $header, $rows);
     }
 
-    public function exportAnniversaries(Request $request): StreamedResponse
+    public function exportAnniversaries(Request $request): Response|StreamedResponse
     {
         [$scope, $month, $departmentId] = $this->resolveExportFilters($request);
         $accountId = (int) Auth::user()->account_id;
@@ -86,11 +91,14 @@ class HrReportController extends Controller
             ? 'employee_anniversaries_all.csv'
             : sprintf('employee_anniversaries_%s.csv', CarbonImmutable::create(null, $month, 1)->format('Y_m_M'));
 
-        return $this->streamCsv(
-            $filename,
-            ['#', 'Name', 'Department', 'Designation', 'Hire Date', 'Years Completing (this year)'],
-            $this->buildAnniversaryRows($employees),
-        );
+        $header = ['#', 'Name', 'Department', 'Designation', 'Hire Date', 'Years Completing (this year)'];
+        $rows = $this->buildAnniversaryRows($employees);
+
+        if ($request->input('format') === 'pdf') {
+            return $this->downloadPdf(str_replace('.csv', '.pdf', $filename), 'Work Anniversaries', $scope, $month, $header, $rows);
+        }
+
+        return $this->streamCsv($filename, $header, $rows);
     }
 
     /**
@@ -196,6 +204,22 @@ class HrReportController extends Controller
     }
 
     /**
+     * Same rows as the CSV export, on the branded letterhead.
+     *
+     * @param  array<int, string>  $header
+     * @param  iterable<int, array<int, string|int>>  $rows
+     */
+    private function downloadPdf(string $filename, string $title, string $scope, int $month, array $header, iterable $rows): Response
+    {
+        return PDF::loadView('admin.hr.reports.celebrations-pdf', [
+            'title' => $title,
+            'subtitle' => $scope === 'all' ? 'All months' : CarbonImmutable::create(null, $month, 1)->format('F Y'),
+            'header' => $header,
+            'rows' => is_array($rows) ? $rows : iterator_to_array($rows, false),
+        ])->setPaper('a4', 'portrait')->download($filename);
+    }
+
+    /**
      * @param  array<int, string>  $header
      * @param  iterable<int, array<int, string|int>>  $rows
      */
@@ -246,6 +270,7 @@ class HrReportController extends Controller
     {
         $validated = $request->validate([
             'scope' => ['nullable', 'in:month,all'],
+            'format' => ['nullable', 'in:csv,pdf'],
             'month' => ['nullable', 'integer', 'between:1,12'],
             'department_id' => ['nullable', 'integer', 'exists:departments,id'],
         ]);

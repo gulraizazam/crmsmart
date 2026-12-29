@@ -48,7 +48,7 @@
                                 <div class="dropzone-area" onclick="document.getElementById('document_file').click();">
                                     <input type="file" name="file" class="d-none" id="document_file" accept=".jpg,.jpeg,.png,.pdf,.docx,.xlsx">
                                     <div class="dropzone-content">
-                                        <i class="la la-cloud-upload-alt" style="font-size: 48px; color: #7A8B6A;"></i>
+                                        <i class="la la-cloud-upload-alt" style="font-size: 48px; color: #2f6f8a;"></i>
                                         <p class="mb-1 mt-2">Drag & drop file here or <span class="text-primary" style="cursor: pointer;">browse</span></p>
                                         <p class="text-muted small mb-0">Supported: JPG, PNG, PDF, DOCX, XLSX (Max 10MB)</p>
                                     </div>
@@ -77,7 +77,7 @@
                         background: #F9FAFB;
                     }
                     .dropzone-area:hover, .dropzone-area.dragover {
-                        border-color: #7A8B6A;
+                        border-color: #2f6f8a;
                         background: #F1FAFF;
                     }
                     .dropzone-preview {

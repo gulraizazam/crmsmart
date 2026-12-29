@@ -1,12 +1,7 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand">
         <a href="{{ route('admin.home') }}" class="app-brand-link">
-            <span class="app-brand-logo">
-                <svg width="25" viewBox="0 0 25 42" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="currentColor" d="M13.79.36L3.4 7.44C.57 9.69-.38 12.48.56 15.8c.13.43.54 1.99 2.57 3.43  .69.49 2.2 1.15 4.53 1.99l-4.96 3.3C.45 26.3.09 28.51 1.56 31.17c1.27 1.64 3.65 2.09 5.53 1.37 1.26-.48 4.36-2.54 9.33-6.16 1.62-1.88 2.28-3.92 1.99-6.14-.44-2.7-2.23-4.66-5.36-5.86l-2.13-.9 7.7-5.49L13.79.36z"/>
-                </svg>
-            </span>
-            <span class="app-brand-text">Demo</span>
+            <img class="app-brand-img" src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" width="786" height="154">
         </a>
         <a href="javascript:void(0);" class="layout-menu-close d-xl-none" id="layout-menu-close" aria-label="Close menu">&times;</a>
     </div>
@@ -219,111 +214,30 @@
                 <!--Patient menu-->
 
                 @if (Gate::allows('patients_manage'))
-                <li class="menu-item menu-item-submenu {{ openMenu(['admin.patients.index', 'admin.patients.preview']) }}" aria-haspopup="true" data-menu-toggle="hover">
-
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <li class="menu-item {{ activeMenu('admin.patients.index') }} {{ activeMenu('admin.patients.preview') }}" aria-haspopup="true">
+                    <a href="{{ route('admin.patients.index') }}" class="menu-link">
                         <span class="svg-icon menu-icon">
                             <i class="font-icon la la-users"></i>
                         </span>
                         <span class="menu-text">Patients Management</span>
-                        <i class="menu-arrow"></i>
                     </a>
-                    <div class="menu-submenu">
-                        <i class="menu-arrow"></i>
-                        <ul class="menu-subnav">
-                            @can('patients_manage')
-                            <li class="menu-item {{ activeMenu('admin.patients.index') }} {{ activeMenu('admin.patients.preview') }}" aria-haspopup="true">
-                                <a href="{{ route('admin.patients.index') }}" class="menu-link">
-                                    <i class="menu-bullet menu-bullet-dot">
-                                        <span></span>
-                                    </i>
-                                    <span class="menu-text">Patients</span>
-                                </a>
-                            </li>
-                            @endcan
-
-                        </ul>
-                    </div>
-
                 </li>
                 @endif
 
                 <!-- Leads menu -->
 
                 @if (Gate::allows('leads_manage'))
-                <li class="menu-item menu-item-submenu {{ openMenu(['admin.leads.index', 'admin.leads.dashboard']) }}" aria-haspopup="true" data-menu-toggle="hover">
-
-                    <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <li class="menu-item {{ activeMenu('admin.leads.index') }}" aria-haspopup="true">
+                    <a href="{{ route('admin.leads.index') }}" class="menu-link">
                         <span class="svg-icon menu-icon">
                             <i class="font-icon la la-briefcase"></i>
                         </span>
                         <span class="menu-text">Leads</span>
-                        <i class="menu-arrow"></i>
                     </a>
-                    <div class="menu-submenu">
-                        <i class="menu-arrow"></i>
-                        <ul class="menu-subnav">
-
-                            {{-- @can('leads_create')
-                            <li class="menu-item {{ isActive(url('admin/leads?create=create'), 'create') }}" aria-haspopup="true">
-                                <a href="{{ route('admin.leads.index', ['create' => 'create']) }}" class="menu-link">
-                                    <i class="menu-bullet menu-bullet-dot">
-                                        <span></span>
-                                    </i>
-                                    <span class="menu-text">Create Lead </span>
-                                </a>
-                            </li>
-                            @endcan --}}
-
-                            @can('leads_manage')
-                            <li class="menu-item {{ activeMenu('admin.leads.dashboard') }}" aria-haspopup="true">
-                                <a href="{{ route('admin.leads.dashboard') }}" class="menu-link">
-                                    <i class="menu-bullet menu-bullet-dot">
-                                        <span></span>
-                                    </i>
-                                    <span class="menu-text">Dashboard</span>
-                                </a>
-                            </li>
-                            <li class="menu-item {{ isActive(url('admin/leads'), 'other') }}" aria-haspopup="true">
-                                <a href="{{ route('admin.leads.index') }}" class="menu-link">
-                                    <i class="menu-bullet menu-bullet-dot">
-                                        <span></span>
-                                    </i>
-                                    <span class="menu-text">Leads </span>
-                                </a>
-                            </li>
-                            @endcan
-
-                            <!-- @can('leads_junk')
-                            <li class="menu-item {{ isActive(url('admin/leads?type=junk'), 'junk') }}" aria-haspopup="true">
-                                <a href="{{ route('admin.leads.index', ['type' => 'junk']) }}" class="menu-link">
-                                    <i class="menu-bullet menu-bullet-dot">
-                                        <span></span>
-                                    </i>
-                                    <span class="menu-text">Junk Leads</span>
-                                </a>
-                            </li>
-                            @endcan -->
-
-
-                        </ul>
-                    </div>
-
                 </li>
                 @endif
 
                 <!-- End leads menu -->
-
-                @can('whatsapp_manage')
-                <li class="menu-item {{ activeMenu('admin.whatsapp.index') }} {{ activeMenu('admin.whatsapp.settings') }}" aria-haspopup="true">
-                    <a href="{{ route('admin.whatsapp.index') }}" class="menu-link">
-                        <span class="svg-icon menu-icon">
-                            <i class="font-icon lab la-whatsapp"></i>
-                        </span>
-                        <span class="menu-text">WhatsApp</span>
-                    </a>
-                </li>
-                @endcan
 
                 <!-- Appointment menu -->
 
@@ -994,6 +908,7 @@
                 <!-- End Inventory menu -->
 
                 <!-- Inventory ERP (opens dedicated module dashboard) -->
+                {{-- Hidden for now; remove this comment to show it again
                 @if (Gate::allows('inv_erp_manage'))
                 <li class="menu-item {{ request()->routeIs('admin.inventory-erp.*') ? 'active' : '' }}" aria-haspopup="true">
                     <a href="{{ route('admin.inventory-erp.dashboard') }}" class="menu-link">
@@ -1004,6 +919,7 @@
                     </a>
                 </li>
                 @endif
+                --}}
                 <!-- End Inventory ERP -->
 
                 <li class="menu-header">

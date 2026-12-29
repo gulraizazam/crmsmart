@@ -638,18 +638,34 @@ class LeadService
     }
 
     /**
-     * Import leads from file (OPTIMIZED - Batch Processing)
-     * Uses bulk inserts/updates to minimize database queries
+     * Import leads from file.
+     *
+     * Phone is the key. A phone already in the system (or seen earlier in the
+     * same file) is an existing lead; every imported row adds a new entry to
+     * that lead's service history, even when the service is the same, and
+     * only the newest entry stays active. Earlier entries keep the status the
+     * lead had when they were replaced.
+     *
+     * For an existing lead:
+     *  - no option ticked: customer details stay as they are and the lead goes
+     *    back to the default (Open) status;
+     *  - update_records: customer details are overwritten with the file's
+     *    values (blank or unrecognised cells never wipe a saved value) and the
+     *    lead takes the file's status;
+     *  - skip_lead_statuses: the lead keeps its current status, with or
+     *    without update_records.
      */
     public function importLeads(array $rows, array $options): array
     {
         $accountId = Auth::user()->account_id;
         $userId = Auth::id();
         $now = Carbon::now();
+        $updateRecords = !empty($options['update_records']);
+        $skipStatuses = !empty($options['skip_lead_statuses']);
 
-        // Pre-load all lookup data
         $lookupData = $this->loadImportLookupData($accountId);
         $defaultStatusId = $this->getDefaultLeadStatus($accountId)?->id;
+        $defaultSourceId = Config::get('constants.lead_source_social_media');
 
         $stats = [
             'created' => 0,
@@ -658,23 +674,20 @@ class LeadService
             'invalid_services' => [],
         ];
 
-        // Step 1: Extract and validate all phones upfront
+        // Step 1: validate phone and service, resolve every lookup once.
         $validRows = [];
-        $phoneToRowMap = [];
-        
         foreach ($rows as $row) {
             $phone = GeneralFunctions::cleanNumber($row['phone'] ?? '');
-            
+
             if (strlen($phone) < 10 || strlen($phone) > 12) {
                 $stats['invalid_phones'][] = $row['phone'] ?? '';
                 continue;
             }
 
-            // Validate service
-            $serviceKey = strtolower(trim($row['service'] ?? ''));
+            $serviceKey = strtolower(trim((string) ($row['service'] ?? '')));
             $serviceData = $lookupData['services'][$serviceKey] ?? null;
-            
-            if (!$serviceData && !empty($serviceKey)) {
+
+            if (!$serviceData && $serviceKey !== '') {
                 if (!in_array($row['service'], $stats['invalid_services'])) {
                     $stats['invalid_services'][] = $row['service'];
                 }
@@ -685,217 +698,237 @@ class LeadService
                 continue; // Skip rows without service
             }
 
-            $row['_phone_clean'] = $phone;
-            $row['_service_id'] = $serviceData['id'];
-            $row['_child_service_id'] = null;
-            
-            if (!empty($row['treatment'])) {
-                $treatmentKey = strtolower(trim($row['treatment']));
-                $row['_child_service_id'] = $lookupData['child_services'][$serviceData['id']][$treatmentKey] ?? null;
-            }
+            $key = fn ($field) => strtolower(trim((string) ($row[$field] ?? '')));
+            $cityKey = $key('city');
+            $treatmentKey = $key('treatment');
+            $metaLeadId = trim((string) ($row['meta_lead_id'] ?? ''));
+            $email = trim((string) ($row['email'] ?? ''));
 
-            $validRows[] = $row;
-            $phoneToRowMap[$phone] = $row;
+            $validRows[] = [
+                'phone' => $phone,
+                'name' => trim((string) ($row['full_name'] ?? '')),
+                'email' => $email !== '' ? $email : null,
+                'gender' => $this->parseGenderOrNull((string) ($row['gender'] ?? '')),
+                'city_id' => $lookupData['cities'][$cityKey] ?? null,
+                'region_id' => $lookupData['regions'][$cityKey] ?? null,
+                'location_id' => $lookupData['locations'][$key('centre')] ?? null,
+                'lead_source_id' => $lookupData['lead_sources'][$key('lead_source')] ?? null,
+                'lead_status_id' => $lookupData['lead_statuses'][$key('lead_status')] ?? null,
+                'meta_lead_id' => $metaLeadId !== '' ? $metaLeadId : null,
+                'service_id' => $serviceData['id'],
+                'child_service_id' => $treatmentKey !== ''
+                    ? ($lookupData['child_services'][$serviceData['id']][$treatmentKey] ?? null)
+                    : null,
+                'lead_source_name' => $row['lead_source'] ?? null,
+            ];
         }
 
         if (empty($validRows)) {
             return $stats;
         }
 
-        // Step 2: Get all existing leads in ONE query
-        $allPhones = array_keys($phoneToRowMap);
-        $existingLeads = Leads::whereIn('phone', $allPhones)
-            ->where('account_id', $accountId)
-            ->get()
-            ->keyBy('phone');
-
-        // Step 3: Separate into creates and updates
-        $leadsToCreate = [];
-        $leadsToUpdate = [];
-        $phoneToLeadId = [];
-
-        foreach ($validRows as $row) {
-            $phone = $row['_phone_clean'];
-            $cityKey = strtolower(trim($row['city'] ?? ''));
-            $leadStatusKey = strtolower(trim($row['lead_status'] ?? ''));
-            $leadStatusId = $lookupData['lead_statuses'][$leadStatusKey] ?? $defaultStatusId;
-
-            $leadData = [
-                'name' => $row['full_name'] ?? '',
-                'email' => $row['email'] ?? null,
-                'phone' => $phone,
-                'gender' => $this->parseGender($row['gender'] ?? ''),
-                'city_id' => $lookupData['cities'][$cityKey] ?? null,
-                'region_id' => $lookupData['regions'][$cityKey] ?? null,
-                'lead_source_id' => $lookupData['lead_sources'][strtolower(trim($row['lead_source'] ?? ''))] ?? Config::get('constants.lead_source_social_media'),
-                'location_id' => $lookupData['locations'][strtolower(trim($row['centre'] ?? ''))] ?? null,
-                'meta_lead_id' => !empty($row['meta_lead_id']) ? trim($row['meta_lead_id']) : null,
-                'account_id' => $accountId,
-                'updated_by' => $userId,
-                'converted_by' => $userId,
-                'updated_at' => $now,
-                'active' => 1,
-            ];
-
-            if (isset($existingLeads[$phone])) {
-                // Update existing
-                $existingLead = $existingLeads[$phone];
-                $phoneToLeadId[$phone] = $existingLead->id;
-                
-                if ($options['update_records']) {
-                    if (!$options['skip_lead_statuses']) {
-                        $leadData['lead_status_id'] = $leadStatusId;
-                    }
-                    $leadsToUpdate[$existingLead->id] = $leadData;
-                    $stats['updated']++;
-                } else {
-                    // Only update minimal fields
-                    $leadsToUpdate[$existingLead->id] = [
-                        'updated_by' => $userId,
-                        'converted_by' => $userId,
-                        'updated_at' => $now,
-                        'location_id' => $leadData['location_id'],
-                        'meta_lead_id' => $leadData['meta_lead_id'],
-                    ];
-                    if (!$options['skip_lead_statuses']) {
-                        $leadsToUpdate[$existingLead->id]['lead_status_id'] = $leadStatusId;
-                    }
-                    $stats['updated']++;
-                }
-            } else {
-                // Create new
-                $leadData['lead_status_id'] = $leadStatusId;
-                $leadData['created_by'] = $userId;
-                $leadData['created_at'] = $now;
-                $leadsToCreate[$phone] = $leadData;
-                $stats['created']++;
-            }
+        $phones = array_values(array_unique(array_column($validRows, 'phone')));
+        $existingLeads = collect();
+        foreach (array_chunk($phones, 1000) as $chunk) {
+            $existingLeads = $existingLeads->merge(
+                Leads::whereIn('phone', $chunk)->where('account_id', $accountId)->get()
+            );
         }
+        $existingLeads = $existingLeads->keyBy('phone');
 
-        // Pre-load services and locations for activity logging
-        $servicesLookup = Services::whereIn('id', array_unique(array_column($validRows, '_service_id')))
+        // meta_lead_id is unique on leads (soft-deleted rows included).
+        $metaIds = array_values(array_unique(array_filter(array_column($validRows, 'meta_lead_id'))));
+        $usedMetaIds = $metaIds
+            ? Leads::withTrashed()->whereIn('meta_lead_id', $metaIds)->pluck('id', 'meta_lead_id')->toArray()
+            : [];
+
+        $servicesLookup = Services::whereIn('id', array_unique(array_column($validRows, 'service_id')))
             ->pluck('name', 'id')
             ->toArray();
         $locationsLookup = Locations::with('city')
-            ->whereIn('id', array_filter(array_unique(array_map(fn($r) => $lookupData['locations'][strtolower(trim($r['centre'] ?? ''))] ?? null, $validRows))))
+            ->whereIn('id', array_filter(array_unique(array_column($validRows, 'location_id'))))
             ->get()
             ->keyBy('id');
+        $statusNames = LeadStatuses::where('account_id', $accountId)->pluck('name', 'id')->toArray();
+        $activityHasStates = Schema::hasColumn('activities', 'previous_state');
 
-        // Step 4: Execute in transaction with batch operations
-        return DB::transaction(function () use ($leadsToCreate, $leadsToUpdate, $validRows, $phoneToLeadId, $defaultStatusId, $now, $stats, $accountId, $userId, $servicesLookup, $locationsLookup, $lookupData) {
-            
-            // Batch insert new leads
-            if (!empty($leadsToCreate)) {
-                // Insert in chunks of 500
-                foreach (array_chunk($leadsToCreate, 500, true) as $chunk) {
-                    Leads::insert(array_values($chunk));
-                }
-                
-                // Get IDs of newly created leads
-                $newPhones = array_keys($leadsToCreate);
-                $newLeads = Leads::whereIn('phone', $newPhones)->pluck('id', 'phone');
-                foreach ($newLeads as $phone => $id) {
-                    $phoneToLeadId[$phone] = $id;
-                }
+        return DB::transaction(function () use (
+            $validRows, $existingLeads, $usedMetaIds, $updateRecords, $skipStatuses, $defaultStatusId,
+            $defaultSourceId, $now, $stats, $accountId, $userId, $servicesLookup, $locationsLookup,
+            $statusNames, $activityHasStates
+        ) {
+            $leadState = [];
+            foreach ($existingLeads as $phone => $lead) {
+                $leadState[$phone] = ['id' => $lead->id, 'existing' => true];
             }
 
-            // Batch update existing leads
-            if (!empty($leadsToUpdate)) {
-                foreach ($leadsToUpdate as $leadId => $data) {
-                    Leads::where('id', $leadId)->update($data);
-                }
-            }
-
-            // Step 5: Batch create lead services
-            $leadServicesToCreate = [];
-            $leadIdsToDeactivate = [];
+            $leadUpdates = [];
+            $existingTouched = [];
+            $entries = [];
 
             foreach ($validRows as $row) {
-                $phone = $row['_phone_clean'];
-                $leadId = $phoneToLeadId[$phone] ?? null;
-                
-                if (!$leadId) continue;
+                $phone = $row['phone'];
 
-                $leadIdsToDeactivate[] = $leadId;
-                $leadServicesToCreate[] = [
-                    'lead_id' => $leadId,
-                    'service_id' => $row['_service_id'],
-                    'child_service_id' => $row['_child_service_id'],
-                    'meta_lead_id' => !empty($row['meta_lead_id']) ? trim($row['meta_lead_id']) : null,
-                    'status' => 1,
-                    'lead_status_id' => $defaultStatusId,
+                if (!isset($leadState[$phone])) {
+                    $statusId = $row['lead_status_id'] ?? $defaultStatusId;
+                    $metaLeadId = $row['meta_lead_id'] && !isset($usedMetaIds[$row['meta_lead_id']])
+                        ? $row['meta_lead_id']
+                        : null;
+
+                    $leadId = Leads::insertGetId([
+                        'name' => $row['name'],
+                        'email' => $row['email'],
+                        'phone' => $phone,
+                        'gender' => $row['gender'] ?? 1,
+                        'city_id' => $row['city_id'],
+                        'region_id' => $row['region_id'],
+                        'lead_source_id' => $row['lead_source_id'] ?? $defaultSourceId,
+                        'lead_status_id' => $statusId,
+                        'location_id' => $row['location_id'],
+                        'meta_lead_id' => $metaLeadId,
+                        'account_id' => $accountId,
+                        'created_by' => $userId,
+                        'updated_by' => $userId,
+                        'converted_by' => $userId,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                        'active' => 1,
+                    ]);
+
+                    if ($metaLeadId) {
+                        $usedMetaIds[$metaLeadId] = $leadId;
+                    }
+                    $leadState[$phone] = ['id' => $leadId, 'existing' => false];
+                    $stats['created']++;
+                    $entryStatusId = $statusId;
+                } else {
+                    $leadId = $leadState[$phone]['id'];
+                    $data = ['updated_by' => $userId, 'updated_at' => $now];
+
+                    if ($updateRecords) {
+                        if ($row['name'] !== '') {
+                            $data['name'] = $row['name'];
+                        }
+                        if ($row['email']) {
+                            $data['email'] = $row['email'];
+                        }
+                        if ($row['gender']) {
+                            $data['gender'] = $row['gender'];
+                        }
+                        if ($row['city_id']) {
+                            $data['city_id'] = $row['city_id'];
+                            $data['region_id'] = $row['region_id'];
+                        }
+                        if ($row['lead_source_id']) {
+                            $data['lead_source_id'] = $row['lead_source_id'];
+                        }
+                        if ($row['location_id']) {
+                            $data['location_id'] = $row['location_id'];
+                        }
+                        $metaLeadId = $row['meta_lead_id'];
+                        if ($metaLeadId && (!isset($usedMetaIds[$metaLeadId]) || $usedMetaIds[$metaLeadId] === $leadId)) {
+                            $data['meta_lead_id'] = $metaLeadId;
+                            $usedMetaIds[$metaLeadId] = $leadId;
+                        }
+                    }
+
+                    if ($skipStatuses) {
+                        $entryStatusId = $row['lead_status_id'] ?? $defaultStatusId;
+                    } else {
+                        $entryStatusId = $updateRecords
+                            ? ($row['lead_status_id'] ?? $defaultStatusId)
+                            : $defaultStatusId;
+                        $data['lead_status_id'] = $entryStatusId;
+                        $data['converted_by'] = $userId;
+                    }
+
+                    $leadUpdates[$leadId] = array_merge($leadUpdates[$leadId] ?? [], $data);
+                    if ($leadState[$phone]['existing']) {
+                        $existingTouched[$leadId] = true;
+                    }
+                }
+
+                $entries[] = $row + ['lead_id' => $leadId, 'entry_status_id' => $entryStatusId];
+            }
+
+            $stats['updated'] = count($existingTouched);
+            $existingIds = array_keys($existingTouched);
+
+            foreach (array_chunk($existingIds, 1000) as $chunk) {
+                // Keep the lead's current status on the entry being replaced, then retire it.
+                DB::table('leads_services')
+                    ->join('leads', 'leads.id', '=', 'leads_services.lead_id')
+                    ->whereIn('leads_services.lead_id', $chunk)
+                    ->where('leads_services.status', 1)
+                    ->update(['leads_services.lead_status_id' => DB::raw('leads.lead_status_id')]);
+                LeadsServices::whereIn('lead_id', $chunk)->update(['status' => 0]);
+            }
+
+            foreach ($leadUpdates as $leadId => $data) {
+                Leads::where('id', $leadId)->update($data);
+            }
+
+            // Only the newest entry of each lead stays active.
+            $lastEntry = [];
+            foreach ($entries as $i => $entry) {
+                $lastEntry[$entry['lead_id']] = $i;
+            }
+
+            $serviceRows = [];
+            $activityRows = [];
+            $creatorName = Auth::user()->name ?? 'System';
+
+            foreach ($entries as $i => $entry) {
+                $serviceRows[] = [
+                    'lead_id' => $entry['lead_id'],
+                    'service_id' => $entry['service_id'],
+                    'child_service_id' => $entry['child_service_id'],
+                    'meta_lead_id' => $entry['meta_lead_id'],
+                    'status' => $lastEntry[$entry['lead_id']] === $i ? 1 : 0,
+                    'lead_status_id' => $entry['entry_status_id'],
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];
-            }
 
-            // Deactivate old services in ONE query
-            if (!empty($leadIdsToDeactivate)) {
-                LeadsServices::whereIn('lead_id', $leadIdsToDeactivate)
-                    ->update(['status' => 0]);
-            }
-
-            // Insert new services in chunks
-            if (!empty($leadServicesToCreate)) {
-                foreach (array_chunk($leadServicesToCreate, 500) as $chunk) {
-                    LeadsServices::insert($chunk);
-                }
-            }
-
-            // Step 6: Batch create activity logs
-            $activitiesToCreate = [];
-            $creatorName = Auth::user()->name ?? 'System';
-
-            foreach ($validRows as $row) {
-                $phone = $row['_phone_clean'];
-                $leadId = $phoneToLeadId[$phone] ?? null;
-                
-                if (!$leadId) continue;
-
-                $serviceName = $servicesLookup[$row['_service_id']] ?? '';
-                $patientName = $row['full_name'] ?? 'Unknown';
-                $locationId = $lookupData['locations'][strtolower(trim($row['centre'] ?? ''))] ?? null;
+                $serviceName = $servicesLookup[$entry['service_id']] ?? '';
+                $patientName = $entry['name'] !== '' ? $entry['name'] : 'Unknown';
                 $locationName = '';
-                
-                if ($locationId && isset($locationsLookup[$locationId])) {
-                    $loc = $locationsLookup[$locationId];
+                if ($entry['location_id'] && isset($locationsLookup[$entry['location_id']])) {
+                    $loc = $locationsLookup[$entry['location_id']];
                     $locationName = ($loc->city->name ?? '') . '-' . ($loc->name ?? '');
                 }
+                $statusName = $statusNames[$entry['entry_status_id']] ?? 'Open';
 
-                $description = '<span class="highlight">' . $creatorName . '</span> created a <span class="highlight-orange">' . ($serviceName ?: 'Service') . '</span> lead for <span class="highlight-orange">' . $patientName . '</span>' . ($locationName ? ' in <span class="highlight">' . $locationName . '</span>' : '');
-
-                $sourceName = $row['lead_source'] ?? '—';
-                $statusName = $row['lead_status'] ?? 'Open';
                 $activityRow = [
                     'account_id' => $accountId,
                     'action' => 'Lead created',
                     'activity_type' => 'lead_created',
-                    'description' => $description,
+                    'description' => '<span class="highlight">' . $creatorName . '</span> created a <span class="highlight-orange">' . ($serviceName ?: 'Service') . '</span> lead for <span class="highlight-orange">' . $patientName . '</span>' . ($locationName ? ' in <span class="highlight">' . $locationName . '</span>' : ''),
                     'patient' => $patientName,
                     'patient_id' => null,
-                    'lead_id' => $leadId,
-                    'lead_status' => $statusName ?: 'Open',
-                    'lead_status_id' => $defaultStatusId,
+                    'lead_id' => $entry['lead_id'],
+                    'lead_status' => $statusName,
+                    'lead_status_id' => $entry['entry_status_id'],
                     'service' => $serviceName,
-                    'service_id' => $row['_service_id'],
+                    'service_id' => $entry['service_id'],
                     'location' => $locationName,
-                    'centre_id' => $locationId,
+                    'centre_id' => $entry['location_id'],
                     'created_by' => $userId,
                     'created_at' => $now,
                     'updated_at' => $now,
                 ];
-                if (Schema::hasColumn('activities', 'previous_state')) {
-                    $activityRow['previous_state'] = $sourceName ?: '—';
-                    $activityRow['new_state'] = $statusName ?: 'Open';
+                if ($activityHasStates) {
+                    $activityRow['previous_state'] = $entry['lead_source_name'] ?: '—';
+                    $activityRow['new_state'] = $statusName;
                 }
-                $activitiesToCreate[] = $activityRow;
+                $activityRows[] = $activityRow;
             }
 
-            // Insert activities in chunks
-            if (!empty($activitiesToCreate)) {
-                foreach (array_chunk($activitiesToCreate, 500) as $chunk) {
-                    \App\Models\Activity::insert($chunk);
-                }
+            foreach (array_chunk($serviceRows, 500) as $chunk) {
+                LeadsServices::insert($chunk);
+            }
+            foreach (array_chunk($activityRows, 500) as $chunk) {
+                Activity::insert($chunk);
             }
 
             return $stats;
@@ -956,6 +989,22 @@ class LeadService
                 'locations' => $locations,
             ];
         });
+    }
+
+    /**
+     * Gender from an import cell: 1 male, 2 female, null when blank or unknown.
+     */
+    protected function parseGenderOrNull(string $gender): ?int
+    {
+        $gender = strtolower(trim($gender));
+        if (in_array($gender, ['female', 'f'], true)) {
+            return 2;
+        }
+        if (in_array($gender, ['male', 'm'], true)) {
+            return 1;
+        }
+
+        return null;
     }
 
     /**

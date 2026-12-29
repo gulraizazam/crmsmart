@@ -2,7 +2,7 @@
 <html>
 <head><meta charset="utf-8"><title>Cash Flow Monthly Report</title></head>
 <body style="font-family:Arial,sans-serif;font-size:14px;color:#333;max-width:600px;margin:0 auto;">
-    <h2 style="color:#7A8B6A;">Cash Flow Monthly Report</h2>
+    <h2 style="color:#2f6f8a;">Cash Flow Monthly Report</h2>
     <p style="color:#888;">{{ $data['month_label'] ?? 'Previous Month' }}</p>
 
     <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
@@ -32,6 +32,6 @@
     @endif
 
     <hr style="border:none;border-top:1px solid #eee;margin:20px 0;">
-    <p style="color:#aaa;font-size:12px;">This is an automated monthly report from Smart Aesthetics CRM Cash Flow Module.</p>
+    <p style="color:#aaa;font-size:12px;">This is an automated monthly report from Veloxa Aesthetics CRM Cash Flow Module.</p>
 </body>
 </html>

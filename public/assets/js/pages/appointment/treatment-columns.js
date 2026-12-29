@@ -58,7 +58,10 @@ function getTreatmentColumns(includePatientColumn = true, perms = null) {
                 return '<div class="sneat-patient-cell">' +
                     '<span class="sneat-patient-avatar sneat-patient-avatar--' + tone + '" aria-hidden="true">' + initials + '</span>' +
                     '<div class="sneat-patient-copy">' +
-                        '<a class="sneat-patient-name" href="' + view_url + '">' + (data.name || 'N/A') + '</a>' +
+                        '<div class="sneat-patient-title">' +
+                            '<a class="sneat-patient-name" href="' + view_url + '">' + (data.name || 'N/A') + '</a>' +
+                            sneatAuditToggle() +
+                        '</div>' +
                         '<div class="sneat-patient-meta">' +
                             '<a href="javascript:void(0);" class="sneat-patient-id" onclick="viewDetail(`' + detail_url + '`)">' + data.Patient_ID + '</a>' +
                             '<span class="sneat-patient-sep" aria-hidden="true"></span>' +
@@ -149,25 +152,8 @@ function getTreatmentColumns(includePatientColumn = true, perms = null) {
         }
     });
     
-    // Include created_by, updated_by, converted_by only for main module
-    if (includePatientColumn) {
-        columns.push({
-            field: 'created_by',
-            title: 'Created By',
-            width: 'auto',
-        });
-        columns.push({
-            field: 'updated_by',
-            title: 'Updated By',
-            width: 'auto',
-        });
-        columns.push({
-            field: 'converted_by',
-            title: 'Rescheduled By',
-            width: 'auto',
-        });
-    }
-    
+    // created_by, updated_by and converted_by open under the row (row-audit-details.js).
+
     // Actions column
     columns.push({
         field: 'actions',

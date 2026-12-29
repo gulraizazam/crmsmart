@@ -58,7 +58,7 @@
                                 $membershipName = $membership->membershipType->name ?? 'Active';
                                 $isGold =  $membership->membershipType->name === 'Gold Membership';
                             @endphp
-                            <span class="badge" style="background-color: {{ $isGold ? '#B8860B' : '#7A8B6A' }}; color: #fff;">{{ $membershipName }}</span>
+                            <span class="badge" style="background-color: {{ $isGold ? '#B8860B' : '#2f6f8a' }}; color: #fff;">{{ $membershipName }}</span>
                             <small class="text-muted d-block">ID: {{ $membership->code }}</small>
                             @if($membership->end_date)
                                 <small class="text-muted">Exp: {{ \Carbon\Carbon::parse($membership->end_date)->format('M d, Y') }}</small>

@@ -19,14 +19,14 @@
   .brand .btn:hover .svg-icon svg g [fill] {
     -webkit-transition: fill 0.3s ease;
     transition: fill 0.3s ease;
-    fill: #3699FF;
+    fill: #2f6f8a;
   }
   .brand .btn:hover .svg-icon svg:hover g [fill] {
     -webkit-transition: fill 0.3s ease;
     transition: fill 0.3s ease;
   }
   .brand .btn:hover i {
-    color: #3699FF;
+    color: #2f6f8a;
   }
 }
 @media (max-width: 991.98px) {
@@ -42,16 +42,16 @@
     background-color: #b4b8ce;
   }
   .header-mobile .burger-icon:hover span {
-    background-color: #3699FF;
+    background-color: #2f6f8a;
   }
   .header-mobile .burger-icon:hover span::before, .header-mobile .burger-icon:hover span::after {
-    background-color: #3699FF;
+    background-color: #2f6f8a;
   }
   .header-mobile .burger-icon-active span {
-    background-color: #3699FF;
+    background-color: #2f6f8a;
   }
   .header-mobile .burger-icon-active span::before, .header-mobile .burger-icon-active span::after {
-    background-color: #3699FF;
+    background-color: #2f6f8a;
   }
   .header-mobile .btn i {
     color: #b4b8ce;
@@ -68,13 +68,13 @@
   .header-mobile .btn:hover .svg-icon svg g [fill] {
     -webkit-transition: fill 0.3s ease;
     transition: fill 0.3s ease;
-    fill: #3699FF;
+    fill: #2f6f8a;
   }
   .header-mobile .btn:hover .svg-icon svg:hover g [fill] {
     -webkit-transition: fill 0.3s ease;
     transition: fill 0.3s ease;
   }
   .header-mobile .btn:hover i {
-    color: #3699FF;
+    color: #2f6f8a;
   }
 }

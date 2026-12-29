@@ -5,7 +5,7 @@
     gap: 12px 18px;
     margin-bottom: 20px;
     padding: 14px 16px;
-    background: var(--s-soft, #f5f5f9);
+    background: var(--s-soft, #f4f8fa);
     border: 1px solid var(--s-border, #d9dee3);
     border-radius: var(--s-radius, 0.5rem);
 }
@@ -25,7 +25,7 @@
 
 .sneat-rx-page .sneat-rx-meta strong,
 .sneat-rx-page .sneat-rx-summary strong {
-    color: var(--s-heading, #566a7f);
+    color: var(--s-heading, #22343d);
     font-weight: 600;
     word-break: break-word;
 }
@@ -69,7 +69,7 @@
 }
 
 .sneat-rx-page .sneat-rx-item-title {
-    color: var(--s-heading, #566a7f);
+    color: var(--s-heading, #22343d);
     font-size: 14px;
 }
 
@@ -131,7 +131,7 @@
 .sneat-rx-page .sneat-rx-items-head h4 {
     margin: 0;
     font-size: 15px;
-    color: var(--s-heading, #566a7f);
+    color: var(--s-heading, #22343d);
 }
 
 .sneat-rx-page .sneat-rx-footer {
@@ -157,7 +157,7 @@
 
 .sneat-rx-page .sneat-rx-notes p {
     margin: 0;
-    color: var(--s-heading, #566a7f);
+    color: var(--s-heading, #22343d);
 }
 
 @media (max-width: 991.98px) {

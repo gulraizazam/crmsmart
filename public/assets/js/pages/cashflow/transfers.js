@@ -497,7 +497,7 @@ var CashflowTransfers = (function () {
                         created: 'la-plus-circle', updated: 'la-edit', voided: 'la-ban'
                     };
                     var actionColors = {
-                        created: '#7A8B6A', updated: '#8950FC', voided: '#181C32'
+                        created: '#2f6f8a', updated: '#8950FC', voided: '#181C32'
                     };
 
                     $.each(res.data, function (i, log) {

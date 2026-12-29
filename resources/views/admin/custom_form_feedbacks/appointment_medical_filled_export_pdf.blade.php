@@ -92,7 +92,7 @@
     }
 
     .cf_form_internal_title {
-        background: #7A8B6A;
+        background: #2f6f8a;
         font-size: 18px;
         color: #fff;
         display: inline-block;
@@ -106,7 +106,7 @@
         height: 0;
         border-left: 3px solid transparent;
         border-right: 20px solid transparent;
-        border-top: 39px solid #7A8B6A;
+        border-top: 39px solid #2f6f8a;
         position: absolute;
         right: -20px;
         top: 0px;
@@ -172,7 +172,7 @@
     }
 
     .row-wrap.row-head {
-        background-color: #364150;
+        background-color: #14232b;
         color: #fff;
         font-size: 14px;
     }
@@ -278,15 +278,15 @@
         }
 
         .md-radio label > .check {
-            background-color: #7A8B6A !important;
+            background-color: #2f6f8a !important;
             -webkit-print-color-adjust: exact;
         }
         .md-radio label > .check {
-            background-color: #7A8B6A;
+            background-color: #2f6f8a;
         }
         .md-radio label > .check::before {
             content: '\f111';
-            color: #7A8B6A !important;
+            color: #2f6f8a !important;
             font-size: 14px;
             line-height: 9px;
             margin-left: -1px;
@@ -308,7 +308,7 @@
             color: #fff;
             text-align: left;
             text-transform: uppercase;
-            background-color: #364150;
+            background-color: #14232b;
             border-top:0px;
             font-size: 13px;
         }
@@ -324,7 +324,7 @@
             text-align: left;
             font-size: 14px;
             min-width: 150px;
-            color: #364150;
+            color: #14232b;
         }
     }
 
@@ -340,7 +340,7 @@
                     <tr class="data-split-wrap"  style="margin-bottom: 30px;">
                         <td>
                             {{--<img src="{{ asset('centre_logo/logo_final.png') }}" height="80">--}}
-                            <img src="{{'data:image/jpg;base64,'.base64_encode(file_get_contents(asset('assets/media/logos/smart-invoice-logo.png')))}}" height="80">
+                            <img src="{{'data:image/png;base64,'.base64_encode(file_get_contents(public_path('images/brand/veloxa-logo.png')))}}" style="width: 220px; height: auto;">
                         </td>
                         <td>
                             <p class="order-date text-right">#{{ $thisId }} / {{ Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $medicalinformation->date.' 00:00:00')->format('Y-M-d') }}</p>

@@ -22,7 +22,7 @@
         font-size: 2.8rem;
         font-weight: 800;
         line-height: 1;
-        background: linear-gradient(135deg, #7A8B6A 0%, #1BC5BD 100%);
+        background: linear-gradient(135deg, #2f6f8a 0%, #1BC5BD 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -72,7 +72,7 @@
         box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
     }
     .dashboard-table .card-header {
-        background: linear-gradient(135deg, #7A8B6A 0%, #2d7fd3 100%);
+        background: linear-gradient(135deg, #2f6f8a 0%, #2d7fd3 100%);
         border: none;
         padding: 1rem 1.5rem;
     }
@@ -123,7 +123,7 @@
         width: 32px;
         height: 32px;
         border-radius: 8px;
-        background: linear-gradient(135deg, #7A8B6A 0%, #1BC5BD 100%);
+        background: linear-gradient(135deg, #2f6f8a 0%, #1BC5BD 100%);
         color: white;
         display: inline-flex;
         align-items: center;
@@ -219,18 +219,18 @@
         width: 56px;
         height: 56px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #7A8B6A 0%, #2d7fd3 100%);
-        box-shadow: 0 6px 25px rgba(54, 153, 255, 0.4);
+        background: linear-gradient(135deg, #2f6f8a 0%, #2d7fd3 100%);
+        box-shadow: 0 6px 25px rgba(47, 111, 138, 0.4);
         border: none;
         transition: all 0.3s ease;
     }
     .refresh-btn:hover {
         transform: scale(1.1);
-        box-shadow: 0 8px 30px rgba(54, 153, 255, 0.5);
+        box-shadow: 0 8px 30px rgba(47, 111, 138, 0.5);
     }
     .section-divider {
         height: 4px;
-        background: linear-gradient(90deg, #7A8B6A 0%, #1BC5BD 50%, #FFA800 100%);
+        background: linear-gradient(90deg, #2f6f8a 0%, #1BC5BD 50%, #FFA800 100%);
         border-radius: 2px;
         margin: 2rem 0;
         opacity: 0.3;
@@ -385,7 +385,7 @@
                                     <thead>
                                         <tr>
                                             <th class="pl-3" style="font-size: 0.9rem;">CSR Name</th>
-                                            <th class="text-center" style="font-size: 0.85rem; padding: 0.5rem 0.25rem; background: #E8F4FD; color: #7A8B6A;">Target</th>
+                                            <th class="text-center" style="font-size: 0.85rem; padding: 0.5rem 0.25rem; background: #E8F4FD; color: #2f6f8a;">Target</th>
                                             <th class="text-center sub-header new-header" style="font-size: 0.85rem; padding: 0.5rem 0.25rem;">New</th>
                                             <th class="text-center sub-header resch-header" style="font-size: 0.85rem; padding: 0.5rem 0.25rem;">Resch.</th>
                                             <th class="text-center pr-3" style="font-size: 0.85rem; padding: 0.5rem 0.25rem; background: #F3F6F9; color: #7E8299; font-weight: 600;">Total</th>
@@ -401,7 +401,7 @@
                                                 </div>
                                             </td>
                                             <td class="text-center" style="padding: 0.5rem 0.25rem;">
-                                                <span class="count-pill" style="min-width: 32px; height: 26px; font-size: 0.9rem; background: #E8F4FD; color: #7A8B6A;">
+                                                <span class="count-pill" style="min-width: 32px; height: 26px; font-size: 0.9rem; background: #E8F4FD; color: #2f6f8a;">
                                                     {{ $csrTarget }}
                                                 </span>
                                             </td>
@@ -446,7 +446,7 @@
                                                 }
                                             @endphp
                                             <td class="text-center" style="padding: 0.5rem 0.25rem;">
-                                                <span style="font-size: 1rem; color: #7A8B6A; font-weight: 700;">{{ $totalTarget }}</span>
+                                                <span style="font-size: 1rem; color: #2f6f8a; font-weight: 700;">{{ $totalTarget }}</span>
                                             </td>
                                             <td class="text-center" style="padding: 0.5rem 0.25rem;">
                                                 <span class="total-cell new-total" style="font-size: 1rem;">{{ $totalNewToday }}</span>

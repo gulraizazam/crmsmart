@@ -29,7 +29,7 @@
             }
             .child-service-item {
                 padding: 10px;
-                border-left: 3px solid #7A8B6A;
+                border-left: 3px solid #2f6f8a;
                 background: #F3F6F9;
                 margin-bottom: 10px;
                 border-radius: 4px;

@@ -177,8 +177,8 @@
         if (!cats || !cats.length) return;
 
         var labels = [], data = [], colors = [
-            '#6993FF', '#1BC5BD', '#FFA800', '#F64E60', '#8950FC',
-            '#7A8B6A', '#E4E6EF', '#F3F6F9', '#181C32', '#B5B5C3', '#D1D3E0', '#7E8299', '#F1416C'
+            '#5c9ab3', '#1BC5BD', '#FFA800', '#F64E60', '#8950FC',
+            '#2f6f8a', '#E4E6EF', '#F3F6F9', '#181C32', '#B5B5C3', '#D1D3E0', '#7E8299', '#F1416C'
         ];
 
         $.each(cats, function (i, c) {

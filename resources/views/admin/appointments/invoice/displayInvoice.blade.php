@@ -3,30 +3,29 @@
     .di-modal .modal-content { border: none; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 0.25rem 1.125rem rgba(17, 24, 39, 0.12); }
     .di-modal-header { background: #fff; border-bottom: 1px solid #d9dee3; padding: 1rem 1.5rem; }
     .di-modal-header-top { display: flex; align-items: center; justify-content: space-between; }
-    .di-modal-title { color: #566a7f; font-size: 1.05rem; font-weight: 600; margin: 0; font-family: "Public Sans", "Segoe UI", sans-serif; }
-    .di-modal-title span { color: #696cff; }
-    .di-modal-close { background: #f5f5f9; border: 1px solid #d9dee3; color: #566a7f; width: 32px; height: 32px; border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .di-modal-title { color: #22343d; font-size: 1.05rem; font-weight: 600; margin: 0; font-family: "Public Sans", "Segoe UI", sans-serif; }
+    .di-modal-title span { color: #2f6f8a; }
+    .di-modal-close { background: #f4f8fa; border: 1px solid #d9dee3; color: #22343d; width: 32px; height: 32px; border-radius: 0.375rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .di-modal-close:hover { background: #eceef1; }
     .di-invoice-brand { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.5rem; background: #fff; border-bottom: 1px solid #e7e7e8; }
     .di-brand-left { display: flex; flex-direction: column; gap: 4px; }
     .di-brand-address { font-size: 12px; color: #697a8d; margin-top: 2px; }
     .di-brand-contact { font-size: 11px; color: #a1acb8; margin-top: 4px; line-height: 1.5; }
-    .di-badge-invoice { background: #f5f5f9; color: #566a7f; border: 1px solid #d9dee3; padding: 0.4rem 0.9rem; border-radius: 0.375rem; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .di-badge-invoice { background: #f4f8fa; color: #22343d; border: 1px solid #d9dee3; padding: 0.4rem 0.9rem; border-radius: 0.375rem; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .di-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 0.85rem 1.5rem; background: #fafafa; border-bottom: 1px solid #e7e7e8; }
-    .di-meta-item { font-size: 13px; color: #566a7f; }
+    .di-meta-item { font-size: 13px; color: #22343d; }
     .di-meta-item strong { color: #111827; font-weight: 700; }
     .di-body { padding: 1.1rem 1.5rem 1.4rem; background: #fff; }
     .di-body .table { border-radius: 0.375rem; overflow: hidden; border: 1px solid #e7e7e8; margin-bottom: 0; }
-    .di-body .table thead th { background: #f9fafb; color: #566a7f; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 12px; border-bottom: 1px solid #e7e7e8; white-space: nowrap; }
-    .di-body .table tbody td { padding: 10px 12px; font-size: 13px; color: #566a7f; vertical-align: middle; }
-    .di-total { text-align: right; padding: 14px 0 16px; font-size: 14px; color: #566a7f; font-weight: 600; }
+    .di-body .table thead th { background: #f9fafb; color: #22343d; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 12px; border-bottom: 1px solid #e7e7e8; white-space: nowrap; }
+    .di-body .table tbody td { padding: 10px 12px; font-size: 13px; color: #22343d; vertical-align: middle; }
+    .di-total { text-align: right; padding: 14px 0 16px; font-size: 14px; color: #22343d; font-weight: 600; }
     .di-total span { color: #111827; }
-    .di-legal { text-align: center; font-size: 12px; color: #4b5563; font-weight: 600; padding: 0 0 14px; }
     .di-actions { display: flex; justify-content: center; gap: 10px; padding-top: 4px; }
-    .di-body .btn-success { background: #696cff; border: none; border-radius: 0.375rem; padding: 8px 18px; font-weight: 600; font-size: 13px; color: #fff; }
-    .di-body .btn-success:hover { background: #5f61e6; color: #fff; }
-    .di-body .btn-info { background: #fff; border: 1px solid #d9dee3; border-radius: 0.375rem; padding: 8px 18px; font-weight: 600; font-size: 13px; color: #566a7f; }
-    .di-body .btn-info:hover { background: #f5f5f9; color: #566a7f; }
+    .di-body .btn-success { background: #2f6f8a; border: none; border-radius: 0.375rem; padding: 8px 18px; font-weight: 600; font-size: 13px; color: #fff; }
+    .di-body .btn-success:hover { background: #255a70; color: #fff; }
+    .di-body .btn-info { background: #fff; border: 1px solid #d9dee3; border-radius: 0.375rem; padding: 8px 18px; font-weight: 600; font-size: 13px; color: #22343d; }
+    .di-body .btn-info:hover { background: #f4f8fa; color: #22343d; }
 </style>
 <div class="modal-content di-modal">
     <!--begin::Modal header-->
@@ -43,9 +42,9 @@
     <div class="di-modal-body scroll-y">
         <div class="di-invoice-brand">
             <div class="di-brand-left">
-                <div class="di-brand-logo"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 56px; width: auto; max-width: 240px; display: inline-block; vertical-align: middle; background: #161310; padding: 4px 8px; border-radius: 4px;"></div>
+                <div class="di-brand-logo"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block; vertical-align: middle;"></div>
                 <div class="di-brand-address">{{$location_info->address}}</div>
-                <div class="di-brand-contact">Phone. {{$location_info->fdo_phone}} &nbsp;|&nbsp; Email. {{$account->email}} &nbsp;|&nbsp; https://smartaesthetics.pk</div>
+                <div class="di-brand-contact">Phone. {{$location_info->fdo_phone}} &nbsp;|&nbsp; Email. {{$account->email}} @if(config('brand.website')) &nbsp;|&nbsp; {{ config('brand.website') }}@endif</div>
             </div>
             <div class="di-badge-invoice">Invoice</div>
         </div>
@@ -103,10 +102,6 @@
                     </div>
 
                     <div class="di-total">Total: <span><?php echo number_format($Invoiceinfo->total_price);?>/-</span></div>
-
-                    @if($Invoiceinfo->appointment_type_id != 1)
-                        <div class="di-legal">This invoice can not be used for any legal purpose and paid amount is not refundable</div>
-                    @endif
 
                     <div class="di-actions">
                         @if($Invoiceinfo->appointment_type_id == 1)

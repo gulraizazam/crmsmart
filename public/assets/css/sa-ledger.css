@@ -2,14 +2,14 @@
    Not Metronic / Sneat / ThemeSelection tokens. Scoped to cash-flow pages. */
 
 .sa-ledger {
-    --led-ink: #243028;
-    --led-body: #4a574e;
-    --led-mute: #7a857e;
-    --led-line: #d7d0c4;
-    --led-paper: #fffdf8;
-    --led-wash: #f3eee4;
-    --led-olive: #3d5a45;
-    --led-olive-deep: #2c4233;
+    --led-ink: #14232b;
+    --led-body: #3d525c;
+    --led-mute: #71848d;
+    --led-line: #cfdfe6;
+    --led-paper: #ffffff;
+    --led-wash: #eef5f8;
+    --led-olive: #2f6f8a;
+    --led-olive-deep: #1f3d4a;
     --led-in: #2f6a4a;
     --led-out: #9a4032;
     --led-hold: #b8873a;
@@ -448,11 +448,11 @@
 /* ---- Modals (rendered outside #kt_content) ---- */
 
 .cf-modal {
-    border: 1px solid #d7d0c4 !important;
+    border: 1px solid #cfdfe6 !important;
     border-radius: 10px !important;
     box-shadow: 0 12px 32px rgba(36, 48, 40, 0.16) !important;
     overflow: hidden;
-    background: #fffdf8 !important;
+    background: #ffffff !important;
 }
 
 .cf-modal .cf-modal-header,
@@ -461,8 +461,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.95rem 1.15rem !important;
-    background: #fffdf8 !important;
-    border-bottom: 1px solid #d7d0c4 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #cfdfe6 !important;
 }
 
 .cf-modal .modal-title,
@@ -471,13 +471,13 @@
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.15rem;
     font-weight: 600;
-    color: #243028;
+    color: #14232b;
 }
 
 .cf-modal .modal-body,
 .cf-modal .cf-modal-body {
     padding: 1.1rem 1.15rem !important;
-    background: #fffdf8;
+    background: #ffffff;
 }
 
 .cf-modal .modal-footer,
@@ -486,20 +486,20 @@
     justify-content: flex-end;
     gap: 0.5rem;
     padding: 0.8rem 1.15rem !important;
-    background: #f3eee4 !important;
-    border-top: 1px solid #d7d0c4 !important;
+    background: #eef5f8 !important;
+    border-top: 1px solid #cfdfe6 !important;
 }
 
 .cf-modal .form-control,
 .cf-modal .select2-container .select2-selection {
-    border: 1px solid #d7d0c4 !important;
+    border: 1px solid #cfdfe6 !important;
     border-radius: 8px !important;
     min-height: 38px;
 }
 
 .cf-modal .btn-primary {
-    background: #3d5a45 !important;
-    border-color: #3d5a45 !important;
+    background: #2f6f8a !important;
+    border-color: #2f6f8a !important;
     color: #fff !important;
 }
 

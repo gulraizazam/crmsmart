@@ -104,7 +104,7 @@ var KTGoogleMapsDemo = function() {
 
         map.drawPolyline({
             path: path,
-            strokeColor: '#131540',
+            strokeColor: '#14232b',
             strokeOpacity: 0.6,
             strokeWeight: 6
         });
@@ -153,7 +153,7 @@ var KTGoogleMapsDemo = function() {
                         map.setCenter(e.end_location.lat(), e.end_location.lng());
                         map.drawPolyline({
                             path: e.path,
-                            strokeColor: '#131540',
+                            strokeColor: '#14232b',
                             strokeOpacity: 0.6,
                             strokeWeight: 6
                         });

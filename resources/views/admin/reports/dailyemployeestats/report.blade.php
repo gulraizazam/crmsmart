@@ -67,7 +67,7 @@
         <div class="sn-table-head">
             <div class="row">
                 <div class="col-md-2">
-                    <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                    <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                 </div>
                 <div class="col-md-6">&nbsp;</div>
                 <div class="col-md-4">
@@ -123,7 +123,7 @@
                             </td>
                         </tr>
                     @endforeach
-                    <tr style="background: #364150;color: #fff;font-weight: bold">
+                    <tr style="background: #14232b;color: #fff;font-weight: bold">
                         <td></td>
                         <td style="color: #fff; font-weight: bold">Grand Total</td>
                         <td style="color: #fff;" ><?php echo number_format($servicegrandtotal,2); ?></td>

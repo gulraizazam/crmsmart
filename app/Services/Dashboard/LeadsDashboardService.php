@@ -20,9 +20,9 @@ class LeadsDashboardService
      * @var string[]
      */
     const PALETTE = [
-        '#696cff', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d',
+        '#2f6f8a', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d',
         '#8592a3', '#233d4d', '#a8aaae', '#28c76f', '#00cfe8',
-        '#ea5455', '#7367f0', '#ff9f43', '#00bad1',
+        '#ea5455', '#a4c9d9', '#ff9f43', '#00bad1',
     ];
 
     /** @var bool */
@@ -452,7 +452,7 @@ class LeadsDashboardService
         return [
             'labels' => ['Assigned', 'Unassigned'],
             'values' => [$assigned, $unassigned],
-            'colors' => ['#696cff', '#8592a3'],
+            'colors' => ['#2f6f8a', '#8592a3'],
         ];
     }
 
@@ -482,7 +482,7 @@ class LeadsDashboardService
         return [
             'labels' => ['Meta Ads', 'Other channels'],
             'values' => [$meta, $other],
-            'colors' => ['#696cff', '#03c3ec'],
+            'colors' => ['#2f6f8a', '#03c3ec'],
         ];
     }
 

@@ -2,12 +2,12 @@
 @section('title', 'Patient History')
 @section('content')
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=3" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=10" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-plans.css') }}?v=4" rel="stylesheet" type="text/css" />
         <style>
             .form-control:disabled,
             .form-control[readonly] {
-                background-color: #f5f5f9 !important;
+                background-color: #f4f8fa !important;
                 opacity: 1;
             }
         </style>
@@ -50,10 +50,10 @@
 
     @push('js')
         <script src="{{ asset('assets/js/pages/appointments/referred-by-patient-search.js') }}"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=3"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/create-plan.js') }}?v=4"></script>
         <script src="{{ asset('assets/js/pages/admin_settings/create-bundle.js') }}"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/create-membership.js') }}"></script>
-        <script src="{{ asset('assets/js/pages/admin_settings/edit-bundle.js') }}"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/create-membership.js') }}?v=2"></script>
+        <script src="{{ asset('assets/js/pages/admin_settings/edit-bundle.js') }}?v=2"></script>
         <script src="{{ asset('assets/js/pages/crud/forms/validation/admin_settings/refunds.js') }}"></script>
 
         <script>

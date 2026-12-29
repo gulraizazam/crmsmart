@@ -5,11 +5,10 @@
 @php
     $isBirthdays = $tab === 'birthdays';
     // Theme-native palette (see assets/css/style.bundle.css :root).
-    //   info    #8950FC — Birthdays (celebratory)
-    //   primary #3699FF — Anniversaries (professional)
-    $accent      = $isBirthdays ? '#8950FC' : '#3699FF';
-    $accentSoft  = $isBirthdays ? '#F4EDFF' : '#E1F0FF';
-    $accentDeep  = $isBirthdays ? '#6C3DEB' : '#1A7BE0';
+    //   Birthdays — logo blue (deepened for contrast); Anniversaries — logo black.
+    $accent      = $isBirthdays ? '#2f6f8a' : '#1f3d4a';
+    $accentSoft  = $isBirthdays ? '#e3f0f5' : '#e9eff2';
+    $accentDeep  = $isBirthdays ? '#255a70' : '#14232b';
     $weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     $today = \Carbon\CarbonImmutable::now();
     $totalCells = $calendar['leadingBlanks'] + $calendar['daysInMonth'];
@@ -24,6 +23,12 @@
         --accent-deep: {{ $accentDeep }};
         --accent-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
     }
+
+    /* Letterhead */
+    .hrc-letterhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: #ffffff; border: 1px solid #E4E6EF; border-bottom: 3px solid #a4c9d9; border-radius: 12px; }
+    .hrc-letterhead img { width: 200px; max-width: 100%; height: auto; }
+    .hrc-letterhead strong { display: block; font-size: 15px; color: #14232b; }
+    .hrc-letterhead span { font-size: 12px; color: #7E8299; }
 
     /* Tabs */
     .hrc-tabs { display: inline-flex; background: #F3F6F9; padding: 4px; border-radius: 10px; gap: 4px; }
@@ -188,6 +193,14 @@
     <div class="d-flex flex-column-fluid">
         <div class="container">
 
+            <div class="hrc-letterhead mb-5">
+                <img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics">
+                <div>
+                    <strong>{{ $isBirthdays ? 'Employee Birthdays' : 'Work Anniversaries' }}</strong>
+                    <span>{{ $months[$selectedMonth] }} {{ $currentYear }}</span>
+                </div>
+            </div>
+
             {{-- Tabs + Export --}}
             <div class="mb-5 hrc-toolbar">
                 <div class="hrc-tabs" role="tablist">
@@ -201,6 +214,14 @@
                     </a>
                 </div>
                 <div class="hrc-exports">
+                    <a href="{{ route($exportRoute, ['format' => 'pdf', 'scope' => 'month', 'month' => $selectedMonth, 'department_id' => $selectedDepartmentId]) }}"
+                       class="btn btn-primary btn-sm">
+                        <i class="la la-file-pdf"></i> PDF {{ $months[$selectedMonth] }}
+                    </a>
+                    <a href="{{ route($exportRoute, ['format' => 'pdf', 'scope' => 'all', 'department_id' => $selectedDepartmentId]) }}"
+                       class="btn btn-light-primary btn-sm">
+                        <i class="la la-file-pdf"></i> PDF All
+                    </a>
                     <a href="{{ route($exportRoute, ['scope' => 'month', 'month' => $selectedMonth, 'department_id' => $selectedDepartmentId]) }}"
                        class="btn btn-light-primary btn-sm">
                         <i class="la la-download"></i> Export {{ $months[$selectedMonth] }}

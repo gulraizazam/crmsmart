@@ -17,7 +17,7 @@
 <div class="invoice-pdf">
     <div class="sn-table-head">
         <div class="print-logo">
-            <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+            <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
         </div>
         <div class="print-time">
             <table class="dark-th-table table table-bordered">
@@ -70,7 +70,7 @@
                     </td>
                 </tr>
             @endforeach
-            <tr style="background: #364150;color: #fff; font-weight: bold">
+            <tr style="background: #14232b;color: #fff; font-weight: bold">
                 <td></td>
                 <td>Grand Total</td>
                 <td><?php echo number_format($servicegrandtotal,2); ?></td>

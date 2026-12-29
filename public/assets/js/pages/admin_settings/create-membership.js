@@ -1188,7 +1188,7 @@ function setEditMembershipData(response) {
                 let soldByText = soldByNames.length > 0 ? soldByNames.join(', ') : '-';
                 
                 serviceOptions += '<tr class="HR_' + bundle.id + '">';
-                serviceOptions += '<td><span style="color: #7A8B6A;">' + serviceName + '</span></td>';
+                serviceOptions += '<td><span style="color: #2f6f8a;">' + serviceName + '</span></td>';
                 serviceOptions += '<td>' + number_format(bundle.service_price, 2) + '</td>';
                 serviceOptions += '<td>' + number_format(bundle.tax_exclusive_net_amount, 2) + '</td>';
                 serviceOptions += '<td>' + number_format(bundle.tax_price, 2) + '</td>';

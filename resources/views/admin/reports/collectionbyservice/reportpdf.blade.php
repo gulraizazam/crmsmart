@@ -37,8 +37,8 @@
             font-size: 12px;
         }
         .shdoc-header{
-            background: #364150;
-            color: #fff;
+            background: #14232b !important;
+            color: #fff !important;
         }
     </style>
 </head>
@@ -50,13 +50,13 @@
                 <table>
                     <tr>
                         <td>
-                            <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                            <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                         </td>
                     </tr>
                 </table>
             </td>
-            <td style="padding-left: 450px;">
-                <table style="float: right;">
+            <td style="padding-left: 120px; vertical-align: top;">
+                <table>
                     <tr>
                         <td style="width: 70px;">Name</td>
                         <td>Collection By Serivce</td>
@@ -92,7 +92,7 @@
                     </tr>
                 @endif
             @endforeach
-            <tr style="background: #364150;color: #fff;">
+            <tr style="background: #14232b;color: #fff;">
                 <td style="font-weight: bold">Grand Total</td>
                 <td style="font-weight: bold">{{number_format($grand,2)}}</td>
             </tr>

@@ -1,7 +1,7 @@
 <!--begin::Modal content-->
 <style>
     .ab-modal .modal-content { border: none; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-    .ab-modal-header { background: linear-gradient(135deg, #3D4A35 0%, #007bff 50%, #7A8B6A 100%); padding: 20px 28px; position: relative; overflow: hidden; }
+    .ab-modal-header { background: linear-gradient(135deg, #14232b 0%, #2f6f8a 50%, #2f6f8a 100%); padding: 20px 28px; position: relative; overflow: hidden; }
     .ab-modal-header::before { content: ''; position: absolute; top: -50%; right: -10%; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.04); pointer-events: none; }
     .ab-modal-header-top { display: flex; align-items: center; justify-content: space-between; }
     .ab-modal-title { color: #fff; font-size: 1.15rem; font-weight: 700; margin: 0; letter-spacing: 0.3px; }
@@ -11,28 +11,28 @@
     .ab-modal-body .alert { border-radius: 8px; font-size: 13px; padding: 10px 16px; border: none; }
     .ab-modal-body .alert-danger { background: #FEF2F2; color: #991B1B; }
     .ab-modal-body .alert-success { background: #F0FDF4; color: #166534; }
-    .ab-section { background: #F8F6F1; border: 1px solid #E8EDE5; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    .ab-section-title { font-size: 13px; font-weight: 700; color: #3D4A35; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-    .ab-section-title::before { content: ''; width: 4px; height: 16px; background: linear-gradient(180deg, #007bff, #C4A265); border-radius: 2px; }
-    .ab-modal-body label { font-size: 12px; font-weight: 600; color: #007bff; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; }
-    .ab-modal-body .form-control, .ab-modal-body .form-control-solid { border: 1px solid #D5DDD0; border-radius: 8px; font-size: 13px; padding: 9px 14px; transition: border-color 0.2s, box-shadow 0.2s; background: #fff; }
-    .ab-modal-body .form-control:focus, .ab-modal-body .form-control-solid:focus { border-color: #7A8B6A; box-shadow: 0 0 0 3px rgba(122,139,106,0.12); outline: none; }
-    .ab-modal-body .select2-container--default .select2-selection--single { border: 1px solid #D5DDD0; border-radius: 8px; height: 38px; }
-    .ab-modal-body .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 38px; font-size: 13px; color: #3D4A35; padding-left: 14px; }
+    .ab-section { background: #f4f9fb; border: 1px solid #e3f0f5; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .ab-section-title { font-size: 13px; font-weight: 700; color: #14232b; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .ab-section-title::before { content: ''; width: 4px; height: 16px; background: linear-gradient(180deg, #2f6f8a, #3f7f99); border-radius: 2px; }
+    .ab-modal-body label { font-size: 12px; font-weight: 600; color: #2f6f8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 6px; }
+    .ab-modal-body .form-control, .ab-modal-body .form-control-solid { border: 1px solid #c6dee8; border-radius: 8px; font-size: 13px; padding: 9px 14px; transition: border-color 0.2s, box-shadow 0.2s; background: #fff; }
+    .ab-modal-body .form-control:focus, .ab-modal-body .form-control-solid:focus { border-color: #2f6f8a; box-shadow: 0 0 0 3px rgba(47,111,138,0.12); outline: none; }
+    .ab-modal-body .select2-container--default .select2-selection--single { border: 1px solid #c6dee8; border-radius: 8px; height: 38px; }
+    .ab-modal-body .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 38px; font-size: 13px; color: #14232b; padding-left: 14px; }
     .ab-modal-body .select2-container--default .select2-selection--single .select2-selection__arrow { height: 38px; }
-    .ab-btn-add { background: linear-gradient(135deg, #C4A265, #D4B87A); border: none; border-radius: 8px; padding: 9px 24px; font-weight: 600; font-size: 13px; color: #3D4A35; transition: all 0.3s; cursor: pointer; }
-    .ab-btn-add:hover { background: linear-gradient(135deg, #B8954F, #C4A265); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(196,162,101,0.3); color: #3D4A35; }
-    .ab-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #E8EDE5; border-radius: 10px; overflow: hidden; }
-    .ab-table thead th { background: #F4F7F2; color: #007bff; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 14px; border-bottom: 2px solid #E8EDE5; white-space: nowrap; }
-    .ab-table tbody td { padding: 10px 14px; font-size: 13px; color: #3D4A35; border-bottom: 1px solid #E8EDE5; }
+    .ab-btn-add { background: linear-gradient(135deg, #3f7f99, #4f8ca6); border: none; border-radius: 8px; padding: 9px 24px; font-weight: 600; font-size: 13px; color: #14232b; transition: all 0.3s; cursor: pointer; }
+    .ab-btn-add:hover { background: linear-gradient(135deg, #2f6f8a, #3f7f99); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(63,127,153,0.3); color: #14232b; }
+    .ab-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #e3f0f5; border-radius: 10px; overflow: hidden; }
+    .ab-table thead th { background: #f4f9fb; color: #2f6f8a; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 12px 14px; border-bottom: 2px solid #e3f0f5; white-space: nowrap; }
+    .ab-table tbody td { padding: 10px 14px; font-size: 13px; color: #14232b; border-bottom: 1px solid #e3f0f5; }
     .ab-table tbody tr:last-child td { border-bottom: none; }
-    .ab-table tbody tr:hover { background: #FAFDF8; }
-    .ab-summary { background: linear-gradient(135deg, #F8F6F1 0%, #F4F7F2 100%); border: 1px solid #E8EDE5; border-radius: 12px; padding: 20px; margin-top: 20px; }
-    .ab-footer { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 20px; margin-top: 8px; border-top: 2px solid #E8EDE5; }
-    .ab-btn-cancel { background: #fff; border: 1px solid #D5DDD0; border-radius: 8px; padding: 10px 28px; font-weight: 600; font-size: 13px; color: #007bff; transition: all 0.2s; cursor: pointer; }
-    .ab-btn-cancel:hover { background: #F8F6F1; border-color: #7A8B6A; }
-    .ab-btn-save { background: linear-gradient(135deg, #007bff, #7A8B6A); border: none; border-radius: 8px; padding: 10px 32px; font-weight: 600; font-size: 13px; color: #fff; transition: all 0.3s; cursor: pointer; }
-    .ab-btn-save:hover { background: linear-gradient(135deg, #4A5540, #007bff); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(92,107,79,0.3); color: #fff; }
+    .ab-table tbody tr:hover { background: #f8fbfc; }
+    .ab-summary { background: linear-gradient(135deg, #f4f9fb 0%, #f4f9fb 100%); border: 1px solid #e3f0f5; border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .ab-footer { display: flex; align-items: center; justify-content: center; gap: 12px; padding-top: 20px; margin-top: 8px; border-top: 2px solid #e3f0f5; }
+    .ab-btn-cancel { background: #fff; border: 1px solid #c6dee8; border-radius: 8px; padding: 10px 28px; font-weight: 600; font-size: 13px; color: #2f6f8a; transition: all 0.2s; cursor: pointer; }
+    .ab-btn-cancel:hover { background: #f4f9fb; border-color: #2f6f8a; }
+    .ab-btn-save { background: linear-gradient(135deg, #2f6f8a, #2f6f8a); border: none; border-radius: 8px; padding: 10px 32px; font-weight: 600; font-size: 13px; color: #fff; transition: all 0.3s; cursor: pointer; }
+    .ab-btn-save:hover { background: linear-gradient(135deg, #1f3d4a, #2f6f8a); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,90,112,0.3); color: #fff; }
 </style>
 <div class="modal-content ab-modal">
     <div class="ab-modal-header" id="kt_modal_password_header">
@@ -206,7 +206,7 @@
                     <div class="row">
                         <div class="fv-row col-md-3 mt-2">
                             <label class="required fw-bold fs-6 mb-2 pl-0">Total </label>
-                            <input type="text" readonly oninput="phoneField(this)" id="package_total_bundle" class="form-control" value="0" name="package_total_bundle" style="font-weight: 700; color: #3D4A35; font-size: 15px;">
+                            <input type="text" readonly oninput="phoneField(this)" id="package_total_bundle" class="form-control" value="0" name="package_total_bundle" style="font-weight: 700; color: #14232b; font-size: 15px;">
                         </div>
                         <div class="fv-row col-md-3 mt-2">
                             <label class="required fw-bold fs-6 mb-2 pl-0">Payment Mode <span class="text text-danger">*</span></label>

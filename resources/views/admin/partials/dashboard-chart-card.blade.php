@@ -1,5 +1,5 @@
 <div class="{{ $cols }} mb-4">
-    <div class="card card-custom dash-widget dash-chart-card">
+    <div class="card card-custom dash-widget dash-chart-card dash-rise">
         <div class="card-header">
             <div>
                 <h3 class="card-title mb-0">{{ $title }}</h3>

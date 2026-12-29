@@ -17,7 +17,7 @@ var KTSigninGeneral = (function () {
                     n.preventDefault(),
                         i.validate().then(function (i) {
                             if (i == 'Valid') {
-                                t.submit();
+                                e.classList.add('is-loading'); t.submit();
                             }
                         });
                 });

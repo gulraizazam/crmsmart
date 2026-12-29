@@ -13,12 +13,18 @@
 (function (window, document) {
     'use strict';
 
-    var FONT = 'Public Sans, Segoe UI, sans-serif';
+    var FONT = 'Poppins, Segoe UI, sans-serif';
+    var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    /** Slice colours: bright blues from navy to pale, then warm and cool accents. Not tied to the theme. */
     var PALETTE = [
-        '#696cff', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d',
-        '#8592a3', '#233d4d', '#a8aaae', '#28c76f', '#00cfe8',
-        '#ea5455', '#7367f0', '#ff9f43', '#00bad1'
+        '#1a2766', '#2f54eb', '#7d99f6', '#b5c5fb', '#f5a623', '#13b5c8',
+        '#0b1f8c', '#4c7dff', '#00a3ff', '#ffd166', '#6c5ce7', '#9aa6c4'
     ];
+    /** Series colours for line / grouped / stacked charts: bright blue first, then navy. */
+    var SERIES = ['#2f54eb', '#1a2766', '#00a3ff', '#f5a623', '#7d99f6', '#13b5c8'];
+    /** Single-series bars: the leading bar in bright blue, the rest in light blue. */
+    var BAR_TOP = '#2f54eb';
+    var BAR_REST = '#b5c5fb';
     /** Above this many bars (categories x series) value labels turn into clutter, so they are hidden. */
     var BAR_LABEL_LIMIT = 30;
     /** Above this many slices the slice labels overlap, so only the legend and tooltip carry values. */
@@ -195,11 +201,12 @@
     }
 
     function seriesColors(fmt) {
-        return fmt.colors && fmt.colors.length ? fmt.colors : PALETTE;
+        return fmt.colors && fmt.colors.length ? fmt.colors : SERIES;
     }
 
     function sliceColors(payload) {
-        return payload.colors && payload.colors.length ? payload.colors : PALETTE;
+        // Server colours are a rainbow; the dashboard uses its own calm palette instead.
+        return PALETTE;
     }
 
     /** Evenly spaced tick indexes that always include the first and last label; null when all fit. */
@@ -265,38 +272,46 @@
                 fontFamily: FONT,
                 toolbar: { show: false },
                 parentHeightOffset: 0,
-                zoom: { enabled: false }
+                zoom: { enabled: false },
+                animations: {
+                    enabled: !REDUCED_MOTION,
+                    easing: 'easeout',
+                    speed: 900,
+                    animateGradually: { enabled: true, delay: 60 },
+                    dynamicAnimation: { enabled: true, speed: 450 }
+                }
             },
             colors: PALETTE,
             dataLabels: { enabled: false },
-            stroke: { curve: 'smooth', width: 3 },
+            stroke: { curve: 'straight', width: 2.5, lineCap: 'butt' },
             grid: {
-                borderColor: '#d9dee3',
+                borderColor: '#eef0f5',
                 strokeDashArray: 4,
                 padding: { top: 8, right: 12, bottom: 0, left: 8 }
             },
             legend: {
                 fontFamily: FONT,
-                fontSize: '13px',
-                labels: { colors: '#566a7f' },
-                markers: { width: 10, height: 10, radius: 10 }
+                fontSize: '12.5px',
+                labels: { colors: '#4a5a66' },
+                markers: { width: 10, height: 10, radius: 2 },
+                itemMargin: { horizontal: 10, vertical: 4 }
             },
             tooltip: {
                 theme: 'dark',
-                style: { fontFamily: FONT, fontSize: '13px' }
+                style: { fontFamily: FONT, fontSize: '12px' }
             },
             xaxis: {
                 labels: {
                     rotate: 0,
                     rotateAlways: true,
-                    style: { colors: '#a1acb8', fontSize: '12px', fontFamily: FONT }
+                    style: { colors: '#7c8b96', fontSize: '11.5px', fontFamily: FONT }
                 },
                 axisBorder: { show: false },
                 axisTicks: { show: false }
             },
             yaxis: {
                 labels: {
-                    style: { colors: '#a1acb8', fontSize: '12px', fontFamily: FONT }
+                    style: { colors: '#7c8b96', fontSize: '11.5px', fontFamily: FONT }
                 }
             }
         };
@@ -308,7 +323,7 @@
         var axis = categoryAxis(labels, fmt);
         var base = baseOptions();
         var options = Object.assign(base, {
-            chart: Object.assign(base.chart, { type: area ? 'area' : 'line', height: fmt.height, animations: { enabled: true } }),
+            chart: Object.assign(base.chart, { type: area ? 'area' : 'line', height: fmt.height, animations: base.chart.animations }),
             colors: seriesColors(fmt),
             series: sets.map(function (set) {
                 return { name: set.label, data: set.data };
@@ -325,7 +340,7 @@
                     formatter: fmt.money ? function (v) { return money.format(v); } : roundValue
                 }
             }),
-            markers: area ? { size: 0, hover: { size: 5 } } : { size: 4, strokeWidth: 2, hover: { size: 6 } },
+            markers: { size: 0, strokeWidth: 2, strokeColors: '#fff', hover: { size: 5 } },
             tooltip: Object.assign(base.tooltip, {
                 x: { formatter: categoryAt(labels) },
                 y: { formatter: fmt.money ? moneyLabel : plainValue }
@@ -336,11 +351,8 @@
             options.grid = Object.assign({}, base.grid, { padding: { top: 8, right: 12, bottom: 0, left: 40 } });
         }
         if (area) {
-            options.stroke = { curve: 'smooth', width: 2 };
-            options.fill = {
-                type: 'gradient',
-                gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05, stops: [0, 90, 100] }
-            };
+            options.stroke = { curve: 'straight', width: 2.5 };
+            options.fill = { type: 'solid', opacity: 0.1 };
         }
         return options;
     }
@@ -353,8 +365,11 @@
         var sets = datasetsOf(payload, fmt);
         var multi = sets.length > 1;
         var categoryCount = labels.length || 1;
-        var labelColors = payload.colors && payload.colors.length ? payload.colors : null;
-        var distributed = !stacked && !multi && !!labelColors;
+        var distributed = !stacked && !multi;
+        var leadValue = distributed ? Math.max.apply(null, (sets[0] ? sets[0].data : [0]).concat([0])) : 0;
+        var labelColors = distributed ? (sets[0] ? sets[0].data : []).map(function (v) {
+            return leadValue > 0 && num(v) === leadValue ? BAR_TOP : BAR_REST;
+        }) : null;
         // Stacked segments share one column, so only the number of columns matters for crowding.
         var showValues = stacked ? categoryCount <= 20 : categoryCount * sets.length <= BAR_LABEL_LIMIT;
         var manyRows = horizontal && categoryCount > 14;
@@ -395,16 +410,27 @@
             chart: Object.assign(base.chart, {
                 type: 'bar',
                 height: chartHeight,
-                stacked: stacked
+                stacked: stacked,
+                // Bars grow together; Apex's per-bar stagger can leave bars stuck at zero height.
+                animations: {
+                    enabled: !REDUCED_MOTION,
+                    easing: 'easeout',
+                    speed: 800,
+                    animateGradually: { enabled: false },
+                    dynamicAnimation: { enabled: true, speed: 350 }
+                }
             }),
             colors: distributed ? labelColors : seriesColors(fmt),
+            fill: { opacity: 1 },
+            // Flat, square bars: no outline around them.
+            stroke: { show: true, width: stacked ? 1 : 0, colors: ['#fff'] },
             series: sets.map(function (set) {
                 return { name: set.label, data: set.data };
             }),
             plotOptions: {
                 bar: {
                     horizontal: horizontal,
-                    borderRadius: 6,
+                    borderRadius: 0,
                     columnWidth: columnWidthPct,
                     barHeight: barHeightPct,
                     distributed: distributed,
@@ -421,7 +447,7 @@
                     fontSize: '11px',
                     fontWeight: 600,
                     fontFamily: FONT,
-                    colors: ['#566a7f']
+                    colors: ['#14232b']
                 },
                 background: { enabled: false },
                 formatter: formatValue
@@ -507,7 +533,8 @@
             labels: payload.labels,
             series: values,
             colors: sliceColors(payload),
-            stroke: { width: type === 'polarArea' ? 1 : 0 },
+            // White hairlines split the slices, like cut paper, with square ends.
+            stroke: { width: 2, colors: ['#fff'], lineCap: 'butt' },
             legend: Object.assign(base.legend, {
                 position: 'bottom',
                 formatter: function (seriesName, opts) {
@@ -518,15 +545,44 @@
             }),
             plotOptions: {
                 pie: {
-                    donut: { size: type === 'donut' ? '68%' : '0%' }
+                    expandOnClick: false,
+                    donut: {
+                        size: type === 'donut' ? '70%' : '0%',
+                        labels: {
+                            show: type === 'donut',
+                            name: { show: true, fontSize: '12px', fontFamily: FONT, color: '#7c8b96', offsetY: 18 },
+                            value: {
+                                show: true,
+                                fontSize: '20px',
+                                fontWeight: 600,
+                                fontFamily: FONT,
+                                color: '#14232b',
+                                offsetY: -14,
+                                formatter: function (v) { return moneyAxis ? money.format(num(v)) : String(roundValue(num(v))); }
+                            },
+                            total: {
+                                show: true,
+                                showAlways: true,
+                                label: 'Total',
+                                fontSize: '12px',
+                                fontFamily: FONT,
+                                color: '#7c8b96',
+                                formatter: function (w) {
+                                    var t = total(w.globals.seriesTotals);
+                                    return moneyAxis ? compactMoney.format(t) : String(roundValue(t));
+                                }
+                            }
+                        }
+                    }
                 },
                 polarArea: {
                     rings: { strokeWidth: 0 },
-                    spokes: { connectorColors: '#d9dee3' }
+                    spokes: { connectorColors: '#eef0f5' }
                 }
             },
             dataLabels: {
-                enabled: values.length <= SLICE_LABEL_LIMIT,
+                // Values live in the legend and tooltip; labels on the slices only add noise.
+                enabled: false,
                 style: { fontSize: '12px', fontFamily: FONT },
                 formatter: function (_percent, opts) {
                     var value = opts.w.config.series[opts.seriesIndex];
@@ -571,13 +627,13 @@
             plotOptions: {
                 radialBar: {
                     hollow: { size: '28%' },
-                    track: { background: '#f0f2f5' },
+                    track: { background: '#eef2f6', margin: 4 },
                     dataLabels: {
-                        name: { fontSize: '12px', color: '#566a7f' },
+                        name: { fontSize: '12px', color: '#14232b' },
                         value: {
                             fontSize: '14px',
                             fontWeight: 600,
-                            color: '#566a7f',
+                            color: '#14232b',
                             formatter: function (val) {
                                 return roundValue(val) + '%';
                             }
@@ -592,7 +648,7 @@
                     }
                 }
             },
-            stroke: { lineCap: 'round' },
+            stroke: { lineCap: 'butt' },
             tooltip: Object.assign(base.tooltip, {
                 y: {
                     formatter: function (_val, opts) {

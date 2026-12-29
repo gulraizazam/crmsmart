@@ -3,7 +3,7 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/css/sneat-dashboard.css') }}?v={{ @filemtime(public_path('assets/css/sneat-dashboard.css')) }}">
 
-<div class="content d-flex flex-column flex-column-fluid sneat-dashboard" id="kt_content" data-chart-pref-scope="{{ auth()->id() }}">
+<div class="content d-flex flex-column flex-column-fluid sneat-dashboard dash-skin" id="kt_content" data-chart-pref-scope="{{ auth()->id() }}">
     <div class="d-flex flex-column-fluid">
         <div class="container-fluid dash-container">
             @include('admin.partials.dashboard-overview')
@@ -24,7 +24,7 @@
             <section class="dash-section">
                 <div class="row">
                     <div class="col-12" id="activitydiv">
-                        <div class="card card-custom dash-widget dash-ops-card" id="activities-container">
+                        <div class="card card-custom dash-widget dash-ops-card dash-rise" id="activities-container">
                             <div class="card-header">
                                 <div>
                                     <h3 class="card-title mb-0">Today's activities</h3>
@@ -55,7 +55,7 @@
             <section class="dash-section">
                 <div class="row">
                     <div class="col-12 custom_tabs_style" id="staff_wise_arrival">
-                        <div class="card card-custom dash-widget dash-ops-card dash-ops-card--full">
+                        <div class="card card-custom dash-widget dash-ops-card dash-ops-card--full dash-rise">
                             <div class="card-body p-0">
                                 <div class="d-flex align-items-center justify-content-between card-spacer2 flex-grow-1">
                                     <span class="dashboard-counter">Centre-wise arrival</span>
@@ -160,7 +160,7 @@
             <section class="dash-section">
                 <div class="row">
                     <div class="col-12">
-                        <div class="card card-custom dash-widget dash-ops-card dash-ops-card--full" id="doctor_wise_conversion_section">
+                        <div class="card card-custom dash-widget dash-ops-card dash-ops-card--full dash-rise" id="doctor_wise_conversion_section">
                             <div class="card-body p-0">
                                 <div class="d-flex align-items-center justify-content-between card-spacer2 flex-grow-1">
                                     <span class="dashboard-counter">Doctor-wise conversion</span>
@@ -238,7 +238,7 @@
 <script src="{{ asset('assets/js/pages/crud/forms/validation/appointment/validation.js') }}?v=3"></script>
 <script src="{{ asset('assets/js/pages/dashboard/datatable.js') }}"></script>
 <script src="{{ asset('assets/js/jsapi.js') }}"></script>
-<script src="{{ asset('assets/js/pie.js') }}"></script>
+<script src="{{ asset('assets/js/pie.js') }}?v=2"></script>
 <script src="{{ asset('assets/js/dashboard-chart-kit.js') }}?v={{ @filemtime(public_path('assets/js/dashboard-chart-kit.js')) }}"></script>
 <script src="{{ asset('assets/js/home.js') }}?v={{ @filemtime(public_path('assets/js/home.js')) }}"></script>
 <script>

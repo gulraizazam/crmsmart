@@ -59,13 +59,13 @@
                 <table>
                     <tr>
                         <td>
-                            <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                            <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                         </td>
                     </tr>
                 </table>
             </td>
-            <td style="padding-left: 450px;">
-                <table style="float: right;">
+            <td style="padding-left: 120px; vertical-align: top;">
+                <table>
                     <tr>
                         <td style="width: 70px;">Name</td>
                         <td>General Revenue Summary Report</td>
@@ -84,7 +84,7 @@
         </tr>
     </table>
     <table class="table">
-        <tr style="background: #364150; color: #fff;">
+        <tr style="background: #14232b; color: #fff;">
             <th>Centre</th>
             <th>City</th>
             <th>Region</th>
@@ -109,7 +109,7 @@
                     <td>{{number_format($reportRow['in_hand'],2)}}</td>
                 </tr>
             @endforeach
-            <tr style="background: #364150; color: #fff;">
+            <tr style="background: #14232b; color: #fff;">
                 <td style="font-weight: bold">Total</td>
                 <td></td>
                 <td></td>

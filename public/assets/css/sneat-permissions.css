@@ -1,8 +1,8 @@
 /* Sneat permissions list. Filter row comes from sneat-consultancies.css via .sneat-appt-page. */
 
 .sneat-permissions-page {
-    --s-primary: #696cff;
-    --s-heading: #566a7f;
+    --s-primary: #2f6f8a;
+    --s-heading: #22343d;
     --s-muted: #a1acb8;
     --s-border: #d9dee3;
     --s-font: "Public Sans", "Segoe UI", sans-serif;

@@ -294,7 +294,7 @@ function updateDropzonePreview(file) {
             iconColor = '#dc3545';
         } else if (['doc', 'docx'].includes(ext)) {
             iconClass = 'la-file-word';
-            iconColor = '#007bff';
+            iconColor = '#2f6f8a';
         } else if (['xls', 'xlsx'].includes(ext)) {
             iconClass = 'la-file-excel';
             iconColor = '#28a745';
@@ -329,7 +329,7 @@ function updateEditDropzonePreview(file) {
             iconColor = '#dc3545';
         } else if (['doc', 'docx'].includes(ext)) {
             iconClass = 'la-file-word';
-            iconColor = '#007bff';
+            iconColor = '#2f6f8a';
         } else if (['xls', 'xlsx'].includes(ext)) {
             iconClass = 'la-file-excel';
             iconColor = '#28a745';

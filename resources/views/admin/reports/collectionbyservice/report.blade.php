@@ -66,7 +66,7 @@
         <div class="sn-table-head">
             <div class="row">
                 <div class="col-md-2">
-                    <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                    <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                 </div>
                 <div class="col-md-6">&nbsp;</div>
                 <div class="col-md-4">
@@ -104,7 +104,7 @@
                                 </tr>
                             @endif
                         @endforeach
-                        <tr style="background: #364150;color: #fff;">
+                        <tr style="background: #14232b;color: #fff;">
                             <td style="font-weight: bold;color: #fff;">Grand Total</td>
                             <td style="font-weight: bold;color: #fff;">{{number_format($grand,2)}}</td>
                         </tr>

@@ -53,13 +53,13 @@
                     <table>
                         <tr>
                             <td >
-                                <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                                <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                             </td>
                         </tr>
                     </table>
                 </td>
-                <td style="padding-left: 450px;">
-                    <table style="float: right;">
+                <td style="padding-left: 120px; vertical-align: top;">
+                    <table>
             <tr>
                 <td style="width: 70px;">Name</td>
                 <td>Sale Summary Doctors Wise</td>

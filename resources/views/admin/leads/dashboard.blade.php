@@ -15,7 +15,7 @@
 @endphp
 
 @push('css')
-    <link rel="stylesheet" href="{{ asset('assets/css/sneat-dashboard.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('assets/css/sneat-dashboard.css') }}?v=4">
 @endpush
 
 <div class="content d-flex flex-column flex-column-fluid sneat-dashboard" id="kt_content">

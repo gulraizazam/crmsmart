@@ -77,9 +77,9 @@
     <table>
         <tr>
             <td>
-                <div><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: block;"></div>
+                <div><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: block;"></div>
                 <p class="logo_caption">{{ $location->address }}.</p>
-                <p class="logo_caption logo_caption2">Phone. {{ $location->fdo_phone }} &nbsp; | &nbsp; https://smartaesthetics.pk &nbsp; | &nbsp; NTN. {{ $location->ntn }} &nbsp; | &nbsp; STN. {{ $location->stn }}</p>
+                <p class="logo_caption logo_caption2">Phone. {{ $location->fdo_phone }} @if(config('brand.website')) &nbsp;|&nbsp; {{ config('brand.website') }}@endif &nbsp; | &nbsp; NTN. {{ $location->ntn }} &nbsp; | &nbsp; STN. {{ $location->stn }}</p>
             </td>
             <td style="padding:0px !important; float:right; width:120px; text-align:right;">
                 <div class="invoice_btn" style="width:120px; float:right; text-align:right;">
@@ -119,6 +119,6 @@
         </tr>
     </table>
 
-    <p style="text-align:center; font-size:12px; margin-top:20px; font-style:italic;">Thank you for your business with Smart Aesthetics.</p>
+    <p style="text-align:center; font-size:12px; margin-top:20px; font-style:italic;">Thank you for your business with Veloxa Aesthetics.</p>
 </body>
 </html>

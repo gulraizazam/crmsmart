@@ -2044,7 +2044,7 @@ var KTWidgets = function () {
             return;
         }
 
-        var strokeColor = '#A8B89A';
+        var strokeColor = '#a4c9d9';
 
         var options = {
             series: [{
@@ -2165,7 +2165,7 @@ var KTWidgets = function () {
             },
             colors: ['transparent'],
             markers: {
-                colors: ['rgba(122, 139, 106, 0.15)'],
+                colors: ['rgba(47, 111, 138, 0.15)'],
                 strokeColor: [strokeColor],
                 strokeWidth: 3
             }

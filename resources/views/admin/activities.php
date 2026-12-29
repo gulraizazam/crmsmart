@@ -25,30 +25,30 @@
                                                     <div class="timeline-content d-flex">
                                                    <span class="font-weight-bolder text-dark-75 pl-3 font-size-lg">
                                                        @if($appoint_log['type'] == 'rescheduled')
-                                                           <span style="color: #056FBF;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
+                                                           <span style="color: #2f6f8a;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
                                                            {{$appoint_log['action'] ?? 'N/A'}} <span style="color: #F5B183;">{{$appoint_log['screen'] ?? 'N/A'}}</span>
-                                                           for <span style="color: #3E7FBB;">{{$appoint_log['action_for']}}</span>
+                                                           for <span style="color: #2f6f8a;">{{$appoint_log['action_for']}}</span>
                                                            to {{\Illuminate\Support\Carbon::parse($appoint_log['date'])->format("d/m/Y") ?? 'N/A'}}
                                                        @elseif($appoint_log['type'] == 'booked')
 
-                                                           <span style="color: #056FBF;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
+                                                           <span style="color: #2f6f8a;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
                                                            a {{$appoint_log['action'] ?? 'N/A'}}
                                                            <span style="color: #F5B183;">{{$appoint_log['screen'] ?? 'N/A'}}</span>
-                                                           for <span style="color: #3E7FBB;">{{$appoint_log['action_for']}}</span>
+                                                           for <span style="color: #2f6f8a;">{{$appoint_log['action_for']}}</span>
                                                            at <span style="color: #F5B183;">{{\Illuminate\Support\Carbon::parse($appoint_log['time'])->format("h:s A") ?? 'N/A'}} {{\Illuminate\Support\Carbon::parse($appoint_log['date'])->format("d/m/Y") ?? 'N/A'}} </span>
                                                            in {{$appoint_log['address'] ?? 'N/A'}}
                                                         @elseif($appoint_log['type'] == 'received')
 
-                                                           <span style="color: #056FBF;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
+                                                           <span style="color: #2f6f8a;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
                                                            a {{$appoint_log['action'] ?? 'N/A'}}
                                                            <span style="color: #F5B183;">{{$appoint_log['screen'] ?? 'N/A'}}</span>
-                                                           for <span style="color: #3E7FBB;">{{$appoint_log['action_for']}}</span>
+                                                           for <span style="color: #2f6f8a;">{{$appoint_log['action_for']}}</span>
                                                            at <span style="color: #F5B183;">{{\Illuminate\Support\Carbon::parse($appoint_log['time'])->format("h:s A") ?? 'N/A'}} {{\Illuminate\Support\Carbon::parse($appoint_log['date'])->format("d/m/Y") ?? 'N/A'}} </span>
                                                            in {{$appoint_log['address'] ?? 'N/A'}}
                                                        @else
-                                                           <span style="color: #056FBF;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
+                                                           <span style="color: #2f6f8a;">{{$appoint_log['action_by'] ?? 'N/A'}}</span>
                                                            {{$appoint_log['action'] ?? 'N/A'}} <span style="color: #F5B183;">{{$appoint_log['screen'] ?? 'N/A'}}</span>
-                                                           for <span style="color: #3E7FBB;">{{$appoint_log['action_for']}}</span>
+                                                           for <span style="color: #2f6f8a;">{{$appoint_log['action_for']}}</span>
                                                            in {{$appoint_log['address'] ?? 'N/A'}}
                                                        @endif
 
@@ -73,10 +73,10 @@
                                             <!--end::Badge-->
                                             <!--begin::Desc-->
                                             <div class="timeline-content font-weight-bolder font-size-lg text-dark-75 pl-3">
-                                                <span style="color: #056FBF;">{{$log['user_id'] ?? 'N/A'}}</span>
+                                                <span style="color: #2f6f8a;">{{$log['user_id'] ?? 'N/A'}}</span>
                                                 {{$log['action'] ?? 'N/A'}} a payment of
                                                  <strong >{{ $log['cash_amount'] }}</strong> for
-                                                <span  style="color: #056FBF;"> {{$log['patient_id']}}</span> from
+                                                <span  style="color: #2f6f8a;"> {{$log['patient_id']}}</span> from
                                                 <span  style="color: #F5B183;">{{$log['appointment_type_id'] ?? 'Appointment'}}</span>
                                                  In  {{$log['location_id']}} Centre
                                             </div>

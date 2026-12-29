@@ -73,7 +73,7 @@
         }
 
         .card-hide {
-            background: #7A8B6A;
+            background: #2f6f8a;
         }
 
         .card-hide {

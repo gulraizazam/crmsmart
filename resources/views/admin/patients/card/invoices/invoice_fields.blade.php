@@ -8,7 +8,7 @@
     </div>
     <div class="row invoice-logo">
         <div class="col-md-6 col-sm-6 col-xs-12 invoice-logo-space">
-            <img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height:60px;width:auto;max-width:240px;display:block;"/>
+            <img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px;height: auto;display:block;"/>
         </div>
 
         <div class="col-md-6 col-sm-6 col-xs-12">

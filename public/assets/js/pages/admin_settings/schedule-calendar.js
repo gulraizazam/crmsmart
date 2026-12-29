@@ -2067,7 +2067,7 @@ function performBulkDelete(resourceId, locationId, startDate, endDate) {
                     icon: 'success',
                     title: 'Deleted!',
                     text: response.message,
-                    confirmButtonColor: '#7A8B6A'
+                    confirmButtonColor: '#2f6f8a'
                 });
                 // Reload the calendar
                 loadSchedule();

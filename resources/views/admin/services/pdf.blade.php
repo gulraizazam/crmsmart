@@ -25,12 +25,12 @@
         }
         
         .services-table th {
-            background-color: #333;
+            background-color: #14232b;
             color: white;
             padding: 12px 8px;
             text-align: left;
             font-weight: bold;
-            border: 1px solid #333;
+            border: 1px solid #14232b;
         }
         
         .services-table th.duration-header {
@@ -61,13 +61,13 @@
         .parent-row {
             background-color: #e8f4fd !important;
             font-weight: bold;
-            border-left: 4px solid #007bff;
+            border-left: 4px solid #2f6f8a;
         }
         
         .parent-row td {
             font-weight: bold;
             color: #333;
-            border-left: 4px solid #007bff;
+            border-left: 4px solid #2f6f8a;
         }
         
         /* Child service styling */
@@ -123,10 +123,7 @@
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Services Tree Structure</h1>
-        <p>Generated on: {{ date('F j, Y, g:i a') }}</p>
-    </div>
+    @include('admin.partials.pdf-letterhead', ['title' => 'Services Tree Structure'])
 
     <table class="services-table">
         <thead>

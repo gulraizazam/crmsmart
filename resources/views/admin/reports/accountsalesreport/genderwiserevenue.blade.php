@@ -41,7 +41,7 @@
     .summary-box p {
         font-size: 24px;
         font-weight: bold;
-        color: #007bff;
+        color: #2f6f8a;
         margin: 10px 0;
     }
 
@@ -132,7 +132,7 @@
     }
 
     .grand-totals {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #2f6f8a 0%, #14232b 100%);
         color: white;
         padding: 30px;
         border-radius: 15px;
@@ -203,7 +203,7 @@
     <!-- Header Info -->
     <div class="row" style="margin: 20px 0;">
         <div class="col-md-2">
-            <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+            <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
         </div>
         <div class="col-md-6">&nbsp;</div>
         <div class="col-md-4">

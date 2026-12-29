@@ -109,7 +109,7 @@
 <div class="invoice-pdf">
     <table class="mt-0 layout-fixed" style="margin-top: -20px;">
         <tr>
-            <td></td>
+            <td><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto;"></td>
             <td style="text-align: right;">Phone: {{$company_phone_number->data}} &nbsp;&nbsp;&nbsp; Email: {{$account->email}}</td>
         </tr>
     </table>

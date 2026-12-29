@@ -62,12 +62,12 @@
 .timeline-item.lead-created::before { background: #8950fc; box-shadow: 0 0 0 2px #8950fc; }
 .timeline-item.consultation-booked::before { background: #ffa800; box-shadow: 0 0 0 2px #ffa800; }
 .timeline-item.lead-booked::before { background: #1bc5bd; box-shadow: 0 0 0 2px #1bc5bd; }
-.timeline-item.package-created::before { background: #7A8B6A; box-shadow: 0 0 0 2px #7A8B6A; }
+.timeline-item.package-created::before { background: #2f6f8a; box-shadow: 0 0 0 2px #2f6f8a; }
 .timeline-item.service-added::before { background: #f64e60; box-shadow: 0 0 0 2px #f64e60; }
 .timeline-item.payment-made::before { background: #1bc5bd; box-shadow: 0 0 0 2px #1bc5bd; }
 .timeline-item.consultation-converted::before { background: #ffa800; box-shadow: 0 0 0 2px #ffa800; }
 .timeline-item.lead-converted::before { background: #8950fc; box-shadow: 0 0 0 2px #8950fc; }
-.timeline-item.treatment-booked::before { background: #7A8B6A; box-shadow: 0 0 0 2px #7A8B6A; }
+.timeline-item.treatment-booked::before { background: #2f6f8a; box-shadow: 0 0 0 2px #2f6f8a; }
 .timeline-item.treatment-arrived::before { background: #1bc5bd; box-shadow: 0 0 0 2px #1bc5bd; }
 
 .timeline-time {
@@ -84,7 +84,7 @@
 }
 
 .timeline-content .highlight {
-    color: #7A8B6A;
+    color: #2f6f8a;
     font-weight: 500;
 }
 

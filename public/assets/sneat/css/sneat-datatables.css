@@ -1,9 +1,9 @@
 /* Sneat (ThemeSelection) DataTables skin — scoped so Metronic layout can stay until the full theme swap. */
 
 .sneat-datatable {
-    --sneat-primary: #696cff;
-    --sneat-primary-hover: #5f61e6;
-    --sneat-heading: #566a7f;
+    --sneat-primary: #2f6f8a;
+    --sneat-primary-hover: #255a70;
+    --sneat-heading: #22343d;
     --sneat-body: #697a8d;
     --sneat-muted: #a1acb8;
     --sneat-border: #d9dee3;
@@ -190,7 +190,7 @@
 
 .sneat-datatable .dataTables_paginate .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
     color: var(--sneat-primary) !important;
-    background: rgba(105, 108, 255, 0.08) !important;
+    background: rgba(47, 111, 138, 0.08) !important;
     border-color: var(--sneat-primary) !important;
 }
 

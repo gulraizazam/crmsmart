@@ -12,12 +12,12 @@
             toolbar: { show: false },
             foreColor: '#697a8d'
         },
-        colors: ['#696cff', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d', '#8592a3'],
+        colors: ['#2f6f8a', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d', '#8592a3'],
         legend: { fontFamily: 'Public Sans, Segoe UI, sans-serif' },
         grid: { borderColor: '#d9dee3', strokeDashArray: 4 }
     });
 
-    var sneatPieColors = ['#696cff', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d', '#8592a3', '#233d4d', '#a8aaae'];
+    var sneatPieColors = ['#2f6f8a', '#71dd37', '#03c3ec', '#ffab00', '#ff3e1d', '#8592a3', '#233d4d', '#a8aaae'];
 
     function sneatGooglePieOptions(colors) {
         return {
@@ -27,7 +27,7 @@
             legend: {
                 position: 'right',
                 alignment: 'center',
-                textStyle: { color: '#566a7f', fontSize: 12, fontName: 'Public Sans' }
+                textStyle: { color: '#22343d', fontSize: 12, fontName: 'Public Sans' }
             },
             chartArea: { left: 16, top: 20, width: '88%', height: '82%' },
             backgroundColor: 'transparent',
@@ -145,7 +145,7 @@
     }
 
     function generateDoctorUpsellingChart(data) {
-        const primary = '#696cff';
+        const primary = '#2f6f8a';
         
         let doctorNames = data.map(function(doctor) { return doctor.doctor_name; });
         let upsellingAmounts = data.map(function(doctor) { return parseFloat(doctor.total_upselling_amount || 0); });
@@ -405,7 +405,7 @@
     };
 
     window.BarChart = function(service) {
-        const primary = '#696cff';
+        const primary = '#2f6f8a';
         const success = '#71dd37';
         const warning = '#ffab00';
         

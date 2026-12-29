@@ -1856,9 +1856,7 @@ function cencleLead($this) {
 }
 
 function cencleImport($this) {
-    $("#skip_lead_statuses").prop("disabled", true);
-    $("#skip_lead_statuses").prop("checked", false);
-    $(".skip_lead_status").css("opacity", 0.7);
+    $("#update_records, #skip_lead_statuses").prop("checked", false);
 }
 
 $("#export-pdf-leads").on("click",function(){

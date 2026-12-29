@@ -4,7 +4,7 @@
 
     @push('css')
         <link href="{{asset('assets/plugins/custom/fullcalendar/fullcalendar.bundle.css')}}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=9" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=12" rel="stylesheet" type="text/css" />
     @endpush
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-treatments" id="kt_content">
         <div class="d-flex flex-column-fluid">
@@ -378,7 +378,8 @@
     @endpush
 
     @push('datatable-js')
-        <script src="{{asset('assets/js/pages/appointment/treatment-columns.js')}}?v=3"></script>
+        <script src="{{ asset('assets/js/pages/appointment/row-audit-details.js') }}?v=1"></script>
+        <script src="{{asset('assets/js/pages/appointment/treatment-columns.js')}}?v=4"></script>
         <script src="{{asset('assets/js/pages/appointment/treatmentDatatable.js?v=7')}}"></script>
     @endpush
 

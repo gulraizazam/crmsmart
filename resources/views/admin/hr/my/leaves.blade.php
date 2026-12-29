@@ -260,7 +260,7 @@
     @push('css')
     <style>
         .leave-dur-btn { cursor: pointer; }
-        .leave-dur-btn.active { background-color: #3699FF; color: #fff; border-color: #3699FF; }
+        .leave-dur-btn.active { background-color: #2f6f8a; color: #fff; border-color: #2f6f8a; }
         @media (max-width: 575.98px) {
             #modal_apply_leave .modal-dialog {
                 margin: 0;

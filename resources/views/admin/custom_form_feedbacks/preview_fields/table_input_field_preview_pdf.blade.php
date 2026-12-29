@@ -8,7 +8,7 @@
         color: #fff;
         text-align: left;
         text-transform: uppercase;
-        background-color: #364150;
+        background-color: #14232b;
         border-top:0px;
         font-size: 11px;
     }
@@ -24,7 +24,7 @@
         text-align: left;
         font-size: 10px;
         min-width: 150px;
-        color: #364150;
+        color: #14232b;
     }
     .form-group_tab{
         page-break-before: always;
@@ -39,7 +39,7 @@
             color: #fff;
             text-align: left;
             text-transform: uppercase;
-            background-color: #364150;
+            background-color: #14232b;
             border-top:0px;
             font-size: 11px;
         }
@@ -55,7 +55,7 @@
             text-align: left;
             font-size: 12px;
             min-width: 150px;
-            color: #364150;
+            color: #14232b;
         }
     }
 </style>

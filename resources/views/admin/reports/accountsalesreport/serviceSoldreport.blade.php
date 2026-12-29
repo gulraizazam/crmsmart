@@ -40,7 +40,7 @@
     .summary-box p {
         font-size: 16px;
         font-weight: bold;
-        color: #007bff;
+        color: #2f6f8a;
     }
 
     @media print {
@@ -80,7 +80,7 @@
             <div class="sn-table-head">
                 <div class="row">
                     <div class="col-md-2">
-                        <div style="font-family: Georgia, serif;"><img src="{{ asset('logoClarity.jpg') }}?v=4" alt="Smart Aesthetics" style="height: 70px; max-width: 260px; width: auto; display: inline-block;"></div>
+                        <div style="font-family: Georgia, serif;"><img src="{{ asset('images/brand/veloxa-logo.png') }}?v=1" alt="Veloxa Aesthetics" style="width: 220px; height: auto; display: inline-block;"></div>
                     </div>
                     <div class="col-md-6">&nbsp;</div>
                     <div class="col-md-4">

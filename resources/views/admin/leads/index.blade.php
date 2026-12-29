@@ -3,8 +3,8 @@
 @section('content')
 
     @push('css')
-        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=12" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/css/sneat-leads.css') }}?v=17" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-consultancies.css') }}?v=13" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/css/sneat-leads.css') }}?v=18" rel="stylesheet" type="text/css" />
     @endpush
 
     <div class="content d-flex flex-column flex-column-fluid sneat-appt-page sneat-leads-page" id="kt_content">
@@ -208,7 +208,7 @@
                 },1000);
             }
         </script>
-        <script src="{{asset('assets/js/pages/leads/leads.js')}}?v=13"></script>
+        <script src="{{asset('assets/js/pages/leads/leads.js')}}?v=14"></script>
         <script src="{{asset('assets/js/pages/leads/leads-kanban.js')}}?v=7"></script>
 
         <script>

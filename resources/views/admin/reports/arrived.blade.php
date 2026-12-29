@@ -14,19 +14,19 @@
                 padding: 8px 15px 10px;
             }
             .sn-report-head {
-                background-color: #4A5540;
+                background-color: #1f3d4a;
                 color: #fff;
             }
             .sn-white-btn {
-                background-color: #7A8B6A !important;
-                border: #7A8B6A !important;
+                background-color: #2f6f8a !important;
+                border: #2f6f8a !important;
                 color: #fff !important;
             }
             .sn-white-btn > i {
                 color: #fff !important;;
             }
             .shdoc-header {
-                background: rgba(54, 65, 80, 1) !important;
+                background: rgba(20, 35, 43, 1) !important;
                 color: #fff !important;
                 font-weight: bold !important;
             }

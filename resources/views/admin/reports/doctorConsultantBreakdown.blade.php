@@ -21,7 +21,7 @@
 }
 
 .stats-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2f6f8a 0%, #14232b 100%);
     color: white;
 }
 

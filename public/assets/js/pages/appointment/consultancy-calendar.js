@@ -776,8 +776,8 @@ var CustomResourceCalendar = function() {
                     var appointmentHeight = duration * pixelsPerMinute;
 
                     // Use appointment color if available, otherwise default to blue
-                    var bgColor = event.color || '#696cff';
-                    var borderColor = event.color ? CustomResourceCalendar.darkenColor(event.color, 20) : '#5f61e6';
+                    var bgColor = event.color || '#2f6f8a';
+                    var borderColor = event.color ? CustomResourceCalendar.darkenColor(event.color, 20) : '#255a70';
 
                     // Format timings
                     var startTimeFormatted = startTime.format('h:mm A');
@@ -1029,7 +1029,7 @@ var CustomResourceCalendar = function() {
                 'left': '2px',
                 'right': '2px',
                 'height': blockHeight + 'px',
-                'background': '#f5f5f9',
+                'background': '#f4f8fa',
                 'border-left': '4px solid #a1acb8',
                 'border-radius': '6px',
                 'display': 'flex',
@@ -1214,7 +1214,7 @@ var CustomResourceCalendar = function() {
                     // Add a highlight animation
                     appointmentEl.css({
                         'animation': 'pulse-highlight 1.5s ease-in-out 2',
-                        'box-shadow': '0 0 10px 2px rgba(54, 153, 255, 0.5)'
+                        'box-shadow': '0 0 10px 2px rgba(47, 111, 138, 0.5)'
                     });
 
                     // Remove highlight after animation

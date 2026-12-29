@@ -973,10 +973,10 @@ var CashflowExpenses = (function () {
                         auto_created: 'la-magic', reset: 'la-undo'
                     };
                     var actionColors = {
-                        created: '#7A8B6A', updated: '#8950FC', approved: '#1BC5BD',
+                        created: '#2f6f8a', updated: '#8950FC', approved: '#1BC5BD',
                         rejected: '#F64E60', voided: '#181C32', resubmitted: '#FFA800',
                         locked: '#7E8299', unlocked: '#7E8299', deactivated: '#F64E60',
-                        auto_created: '#7A8B6A', reset: '#FFA800'
+                        auto_created: '#2f6f8a', reset: '#FFA800'
                     };
 
                     $.each(res.data, function (i, log) {

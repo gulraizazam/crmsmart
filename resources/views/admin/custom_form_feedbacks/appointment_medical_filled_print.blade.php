@@ -65,7 +65,7 @@
     }
 
     .cf_form_internal_title {
-        background: #7A8B6A;
+        background: #2f6f8a;
         font-weight: bold;
         font-size: 18px;
         color: #fff;
@@ -80,7 +80,7 @@
         height: 0;
         border-left: 3px solid transparent;
         border-right: 20px solid transparent;
-        border-top: 39px solid #7A8B6A;
+        border-top: 39px solid #2f6f8a;
         position: absolute;
         right: -20px;
         top: 0px;
@@ -145,7 +145,7 @@
     }
 
     .row-wrap.row-head {
-        background-color: #364150;
+        background-color: #14232b;
         color: #fff;
         font-size: 14px;
         font-weight: 600;
@@ -199,7 +199,7 @@
 
         html, body { height: auto; }
         .portlet-body.rs .row-wrap.row-head {
-            background-color: #364150 !important;
+            background-color: #14232b !important;
             -webkit-print-color-adjust: exact;
             color: #fff !important;
             position: relative;
@@ -215,15 +215,15 @@
         }
 
         .md-radio label > .check {
-            background-color: #7A8B6A !important;
+            background-color: #2f6f8a !important;
             -webkit-print-color-adjust: exact;
         }
         .md-radio label > .check {
-            background-color: #7A8B6A;
+            background-color: #2f6f8a;
         }
         .md-radio label > .check::before {
             content: '\f111';
-            color: #7A8B6A !important;
+            color: #2f6f8a !important;
             font-size: 14px;
             line-height: 9px;
             margin-left: -1px;
